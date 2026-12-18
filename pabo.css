@@ -178,3 +178,6 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.name2.sm.sm2 { margin-top: -.6cqw; }
 .pabo-col.ko4m.ko4n { padding-top: 4.5cqw; }
 .pabo-col.up1 { margin-top: 0; }
+.pabo-col.ko0 { padding-top: 1.6cqw; }
+.pabo-col.note.t9 { width: 2.9cqw; }
+.pabo-col.name.lbl { width: 6cqw; font-size: 3.4cqw; }
