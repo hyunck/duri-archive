@@ -241,8 +241,10 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 /* 지움선(먹으로 그어 지운 흔적) */
 .pabo-col.strk { position: relative; }
 .pabo-col.strk::before, .pabo-col.strk::after { content: ''; position: absolute; top: -.4cqw; bottom: -.4cqw; width: .16cqw; background: rgba(0,0,0,.65); border-radius: .1cqw; pointer-events: none; }
-.pabo-col.strk::before { left: calc(50% + .79cqw - .6cqw); }
-.pabo-col.strk::after  { left: calc(50% + .79cqw + .4cqw); }
-.pabo-col.strk2::before { left: calc(50% + .55cqw - .6cqw); }
-.pabo-col.strk2::after  { left: calc(50% + .55cqw + .4cqw); }
 .pabo-col.strk2::before, .pabo-col.strk2::after { bottom: auto; height: 5.1cqw; }
+.pabo-col.strk { --cx: .79cqw; --a: -.6cqw; --b: .4cqw; }
+.pabo-col.strk2 { --cx: .55cqw; }
+.pabo-col.strk.sn { --a: -.28cqw; --b: .1cqw; }
+.pabo-col.strk.sm { --a: -.42cqw; --b: .22cqw; }
+.pabo-col.strk::before { left: calc(50% + var(--cx) + var(--a)); }
+.pabo-col.strk::after  { left: calc(50% + var(--cx) + var(--b)); }
