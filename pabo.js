@@ -100,7 +100,7 @@
   // 드래그 이동 + 두 손가락 확대/축소
   var ptrs = {}, pinch = null;
   stage.addEventListener('pointerdown', function (e) {
-    if (e.target.closest && e.target.closest('.pabo-side')) return;
+    if (e.target.closest && e.target.closest('.pabo-side, .pabo-col')) return;   // 글자 위 드래그는 텍스트 선택
     if (e.button !== undefined && e.button > 0) return;
     stage.setPointerCapture(e.pointerId);
     ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -136,7 +136,7 @@
   }
   stage.addEventListener('pointerup', endPtr);
   stage.addEventListener('pointercancel', endPtr);
-  stage.addEventListener('dblclick', fit);
+  stage.addEventListener('dblclick', function (e) { if (e.target.closest && e.target.closest('.pabo-col')) return; fit(); });
 
   /* ── 버튼 ── */
   function stageCenterZoom(f) { zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, f); }
