@@ -172,6 +172,9 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col .cmp2 > span { display: block; width: .5em; height: 1em; overflow: visible; white-space: nowrap; transform: scaleX(.66); }
 .pabo-col .cmp2 .a { transform-origin: left center; }
 .pabo-col .cmp2 .b { transform-origin: right center; }
-.pabo-col.up2 { margin-top: -2cqw; }
+.pabo-col.up2 { margin-top: .35cqw; }
 .pabo-col.name2.sm { font-size: 2.9cqw; padding-top: .8cqw; margin-top: -1.2cqw; }
 .pabo-col.ko4m { padding-top: 3.9cqw; }
+.pabo-col.name2.sm.sm2 { margin-top: -.6cqw; }
+.pabo-col.ko4m.ko4n { padding-top: 4.5cqw; }
+.pabo-col.up1 { margin-top: 0; }
