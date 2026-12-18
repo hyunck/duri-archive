@@ -141,3 +141,6 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 
 /* 인명 옆 작은 한글 음 */
 .pabo-col.ko { font-size: 1.9cqw; width: 2.6cqw; color: #26407f; letter-spacing: .02em; padding-top: 3cqw; transform: translateX(2.5cqw); -webkit-text-stroke: 0; font-family: 'Song Myung','Noto Serif KR','Nanum Myeongjo','Batang',serif; }
+/* 子를 뺀 이름 부분의 가운데에 맞춤 (子 한 글자 아래부터) */
+.pabo-col.ko2 { padding-top: 6.3cqw; }
+.pabo-col.ko1 { padding-top: 5.2cqw; }
