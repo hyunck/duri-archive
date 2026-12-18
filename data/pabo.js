@@ -487,3 +487,42 @@ window.PABO_PAGES.push({
     ]
   });
 })();
+
+/* ── 18쪽 · 19쪽 (PDF 103~105쪽 사진) ───────────────────────── */
+(function () {
+  function W(k) { return /\btn\b/.test(k) ? 2.5 : /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
+  function lay(edge, cq, items) {
+    var cur = edge, out = [];
+    items.forEach(function (it) {
+      var col = it[1], w = W(col[0]);
+      if (it[0] !== null) {
+        var g = (cur - (it[0] + w * cq / 2)) / cq;
+        if (g > 0.05) out.push(['gap', Math.round(g * 100) / 100]);
+        cur -= Math.max(g, 0) * cq;
+      }
+      out.push(col);
+      cur -= w * cq;
+    });
+    return out;
+  }
+  function m(t) { return ['note t12', t]; }
+  function e(t) { return ['note t12 upc', t]; }
+  function A(edge, cq) { return function (items) { return lay(edge, cq, items); }; }
+  var R18 = A(1452, 14.3);
+  var L19 = A(765, 13.67);
+  window.PABO_PAGES.push({
+    no: 18,
+    pdf: 103,
+    cells: [
+      { h: 'R', r: 4, ns: 1.37, c: R18([[1282, e('配江陵金氏')], [1215, m('戊辰十月')], [1160, m('十三日生')]]) }
+    ]
+  });
+  window.PABO_PAGES.push({
+    no: 19,
+    pdf: 104,
+    cells: [
+      { h: 'L', r: 4, ns: 1.435, nn: 0.5, c: L19([[640, ['name', '子周烈']], [565, m('字敬天')], [500, m('戊辰十月')], [435, m('十五日生')]]) },
+      { h: 'L', r: 5, ns: 3.19, nn: 1.16, c: L19([[630, ['name', '子圭錫']], [500, e('癸巳十月')], [435, m('五日生')]]) }
+    ]
+  });
+})();
