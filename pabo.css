@@ -166,3 +166,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col .cmp .r { right: 0; transform: scaleX(.8); transform-origin: right center; }
 .pabo-col.ko4 { padding-top: 8.8cqw; }
 .pabo-col.ko3s { padding-top: 6.1cqw; }
+.pabo-col.ko1s { padding-top: 4.6cqw; }
