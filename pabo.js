@@ -27,7 +27,7 @@
 
   function esc(s) {
     return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; })
-      .replace(/\{氵年\}/g, '<span class="cmp" role="img" aria-label="氵年(현재 쓰이지 않는 한자)"><span class="l"><svg viewBox="0 0 34 100" aria-hidden="true"><path d="M9 14 L19 27 M5 44 L15 57 M4 88 Q16 86 28 70" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg></span><span class="r">年</span></span>');   // 폰트에 없는 글자는 부수를 조합해 표시
+      .replace(/\{氵年\}/g, '<span class="cmp" role="img" aria-label="氵年(현재 쓰이지 않는 한자)"><span class="l"><span>淇</span></span><span class="r">年</span></span>');   // 폰트에 없는 글자는 부수를 조합해 표시
   }
 
   /* ── 한 면 그리기 ── */
