@@ -111,7 +111,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 }
 .pabo-cell.h-R { grid-column: 2; }
 .pabo-cell.h-L { grid-column: 1; }
-.pabo-col { display: block; -webkit-text-stroke: .01em currentColor; user-select: text; -webkit-user-select: text; cursor: text; }
+.pabo-col { display: block; user-select: text; -webkit-user-select: text; cursor: text; }
 .pabo-col::selection { background: rgba(70,110,200,.35); -webkit-text-stroke: 0; }
 .pabo-col.sp    { width: 7.2cqw; }
 .pabo-col.title { font-size: 3.9cqw; font-weight: 400; width: 7.2cqw; letter-spacing: .1em; }
