@@ -14,6 +14,8 @@
   var bPrev  = document.getElementById('pabo-prev');
   var bNext  = document.getElementById('pabo-next');
   var bLast  = document.getElementById('pabo-last');
+  var sidePrev = document.getElementById('pabo-side-prev');
+  var sideNext = document.getElementById('pabo-side-next');
   var ROWS   = [315, 330, 355, 330, 345, 375];
   var lastSpread = Math.max(0, Math.ceil(total / 2) - 1);
 
@@ -46,6 +48,7 @@
     totEl.textContent = total;
     bFirst.disabled = bPrev.disabled = spread <= 0;
     bNext.disabled = bLast.disabled = spread >= lastSpread;
+    sidePrev.disabled = bPrev.disabled; sideNext.disabled = bNext.disabled;
     try { history.replaceState(null, '', '#' + (spread * 2 + 1)); } catch (e) {}
   }
 
@@ -67,7 +70,7 @@
   }
   function fit() {
     var sw = stage.clientWidth, sh = stage.clientHeight;
-    var k = Math.min(sw / (SHEET_W * 2 + 48), sh / (SHEET_H + 48));
+    var k = Math.min(sw / (SHEET_W * 2 + 24), sh / (SHEET_H + 24));
     view.k = k;
     view.x = (sw - SHEET_W * 2 * k) / 2;
     view.y = (sh - SHEET_H * k) / 2;
@@ -97,6 +100,7 @@
   // 드래그 이동 + 두 손가락 확대/축소
   var ptrs = {}, pinch = null;
   stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('.pabo-side')) return;
     if (e.button !== undefined && e.button > 0) return;
     stage.setPointerCapture(e.pointerId);
     ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -140,6 +144,8 @@
   bPrev .addEventListener('click', function () { goSpread(spread - 1); });
   bNext .addEventListener('click', function () { goSpread(spread + 1); });
   bLast .addEventListener('click', function () { goSpread(lastSpread); });
+  sidePrev.addEventListener('click', function () { goSpread(spread - 1); });
+  sideNext.addEventListener('click', function () { goSpread(spread + 1); });
   document.getElementById('pabo-go').addEventListener('click', function () { goPage(inp.value); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') goPage(inp.value); });
   document.getElementById('pabo-zin').addEventListener('click', function () { stageCenterZoom(1.25); });
