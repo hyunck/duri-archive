@@ -257,4 +257,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.name.sm0 small { margin-top: 0; }
 .pabo-col.strk3::before, .pabo-col.strk3::after { top: 2.6cqw; }
 .pabo-col.strk4::before, .pabo-col.strk4::after { bottom: auto; height: 3.4cqw; }
-.pabo-col.ko.kup { transform: translateY(-4.09cqw); }
+.pabo-col.ko.kup { transform: translate(1.8cqw, -4.09cqw); }
