@@ -384,6 +384,8 @@ window.PABO_PAGES.push({
   window.PABO_PAGES.push({
     no: 14,
     pdf: 98,
+    mark: '月',
+    folio: '十',
     cells: [
       { h: 'R', r: 0, nn: 1.845, nl: -1.155, c: R([[LB, ['name lbl', '二十三世']], [1650, ['name', '景喜', '見字']], [null, k('경희')]]) },
       { h: 'R', r: 1, nn: 0.165, nl: -0.82, ns: 1.04, c: R([[LB, ['name lbl', '二十四世']], [1650, ['name', '子商衡']], [null, k('상형')], [1560, m('字公仁')],
