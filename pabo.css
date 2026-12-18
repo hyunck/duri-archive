@@ -173,3 +173,5 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col .cmp2 .a { transform-origin: left center; }
 .pabo-col .cmp2 .b { transform-origin: right center; }
 .pabo-col.up2 { margin-top: -2cqw; }
+.pabo-col.name2.sm { font-size: 2.9cqw; padding-top: .8cqw; margin-top: -1.2cqw; }
+.pabo-col.ko4m { padding-top: 3.9cqw; }
