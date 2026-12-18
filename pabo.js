@@ -27,6 +27,7 @@
 
   function esc(s) {
     return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; })
+      .replace(/《(.*?)》/g, '<span class="bx">$1</span>')
       .replace(/〈(.*?)〉/g, '<span class="vsm">$1</span>')
       .replace(/〔↑(.*?)〕/g, '<span class="late up">$1</span>')
       .replace(/〔(.*?)〕/g, '<span class="late">$1</span>')
