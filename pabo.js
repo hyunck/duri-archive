@@ -1,12 +1,13 @@
-/* 파보 뷰어: 쪽 이동 · 확대/축소 · 인쇄 */
+/* 파보 뷰어: 양면 펼침 · 쪽 이동 · 휠 확대/축소 · 드래그 이동 · 인쇄 */
 (function () {
   var PAGES = window.PABO_PAGES || [];
   var total = PAGES.length;
-  var cur = 1;
-  var zoom = 1;
+  var spread = 0;                 // 펼침면 번호 (0부터). 왼쪽 쪽 = PAGES[spread*2], 오른쪽 쪽 = PAGES[spread*2+1]
+  var SHEET_W = 900, SHEET_H = 900 * 2420 / 2340;
+  var view = { k: 1, x: 0, y: 0 };
 
   var stage  = document.getElementById('pabo-stage');
-  var sheet  = document.getElementById('pabo-sheet');
+  var world  = document.getElementById('pabo-world');
   var inp    = document.getElementById('pabo-page-input');
   var totEl  = document.getElementById('pabo-total');
   var bFirst = document.getElementById('pabo-first');
@@ -14,21 +15,20 @@
   var bNext  = document.getElementById('pabo-next');
   var bLast  = document.getElementById('pabo-last');
   var ROWS   = [315, 330, 355, 330, 345, 375];
+  var lastSpread = Math.max(0, Math.ceil(total / 2) - 1);
 
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
 
-  function render() {
-    var p = PAGES[cur - 1];
-    if (!p) return;
-    var html = '';
+  /* ── 한 면 그리기 ── */
+  function sheetHtml(p, side) {
+    if (!p) return '<div class="pabo-sheet blank ' + side + '" aria-label="빈 종이"></div>';
+    var html = '<div class="pabo-sheet ' + side + '" role="img" aria-label="경주김씨파보 ' + p.no + '쪽">';
     if (p.mark)  html += '<div class="pabo-mark">' + esc(p.mark) + '</div>';
     if (p.folio) html += '<div class="pabo-folio">' + esc(p.folio) + '</div>';
     html += '<div class="pabo-frame"><div class="pabo-grid">';
     p.cells.forEach(function (cell) {
       html += '<div class="pabo-cell h-' + cell.h + '" style="grid-row:' + (cell.r + 1) + (cell.span ? ' / span ' + cell.span : '') + '">';
-      cell.c.forEach(function (col) {
-        html += '<div class="pabo-col ' + col[0] + '">' + esc(col[1]) + '</div>';
-      });
+      cell.c.forEach(function (col) { html += '<div class="pabo-col ' + col[0] + '">' + esc(col[1]) + '</div>'; });
       html += '</div>';
     });
     html += '</div>';
@@ -37,49 +37,126 @@
       acc += ROWS[i];
       html += '<div class="pabo-hr" style="top:' + (acc / sum * 100).toFixed(3) + '%"></div>';
     }
-    html += '</div>';
-    sheet.innerHTML = html;
-    sheet.setAttribute('aria-label', '경주김씨파보 ' + cur + '쪽');
-
-    inp.value = cur;
-    totEl.textContent = total;
-    bFirst.disabled = bPrev.disabled = cur <= 1;
-    bNext.disabled = bLast.disabled = cur >= total;
-    try { history.replaceState(null, '', '#' + cur); } catch (e) {}
+    return html + '</div></div>';
   }
 
-  function go(n) {
-    n = parseInt(n, 10);
-    if (isNaN(n)) { inp.value = cur; return; }
-    n = Math.max(1, Math.min(total, n));
-    cur = n;
+  function render() {
+    world.innerHTML = sheetHtml(PAGES[spread * 2], 'left') + sheetHtml(PAGES[spread * 2 + 1], 'right');
+    inp.value = spread * 2 + 1;
+    totEl.textContent = total;
+    bFirst.disabled = bPrev.disabled = spread <= 0;
+    bNext.disabled = bLast.disabled = spread >= lastSpread;
+    try { history.replaceState(null, '', '#' + (spread * 2 + 1)); } catch (e) {}
+  }
+
+  function goSpread(s) {
+    s = Math.max(0, Math.min(lastSpread, s));
+    if (s === spread) { inp.value = spread * 2 + 1; return; }
+    spread = s;
     render();
   }
-
-  function applyZoom() {
-    var base = Math.min(stage.clientWidth - 24, 980);
-    sheet.style.setProperty('--pw', Math.max(280, Math.round(base * zoom)) + 'px');
+  function goPage(n) {
+    n = parseInt(n, 10);
+    if (isNaN(n)) { inp.value = spread * 2 + 1; return; }
+    goSpread(Math.floor((Math.max(1, n) - 1) / 2));
   }
 
-  bFirst.addEventListener('click', function () { go(1); });
-  bPrev .addEventListener('click', function () { go(cur - 1); });
-  bNext .addEventListener('click', function () { go(cur + 1); });
-  bLast .addEventListener('click', function () { go(total); });
-  document.getElementById('pabo-go').addEventListener('click', function () { go(inp.value); });
-  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(inp.value); });
-  document.getElementById('pabo-zin').addEventListener('click', function () { zoom = Math.min(2.4, +(zoom + 0.2).toFixed(2)); applyZoom(); });
-  document.getElementById('pabo-zout').addEventListener('click', function () { zoom = Math.max(0.5, +(zoom - 0.2).toFixed(2)); applyZoom(); });
+  /* ── 확대/축소 · 이동 ── */
+  function apply() {
+    world.style.transform = 'translate(' + view.x + 'px,' + view.y + 'px) scale(' + view.k + ')';
+  }
+  function fit() {
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    var k = Math.min(sw / (SHEET_W * 2 + 48), sh / (SHEET_H + 48));
+    view.k = k;
+    view.x = (sw - SHEET_W * 2 * k) / 2;
+    view.y = (sh - SHEET_H * k) / 2;
+    apply();
+  }
+  function zoomAt(px, py, factor) {
+    var nk = Math.max(0.15, Math.min(8, view.k * factor));
+    var r = nk / view.k;
+    view.x = px - (px - view.x) * r;
+    view.y = py - (py - view.y) * r;
+    view.k = nk;
+    apply();
+  }
+  function stagePoint(e) {
+    var r = stage.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  // 휠 = 확대/축소 (페이지는 스크롤되지 않음)
+  stage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var p = stagePoint(e);
+    var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    zoomAt(p.x, p.y, Math.exp(-dy * 0.0016));
+  }, { passive: false });
+
+  // 드래그 이동 + 두 손가락 확대/축소
+  var ptrs = {}, pinch = null;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button > 0) return;
+    stage.setPointerCapture(e.pointerId);
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    stage.classList.add('dragging');
+    var ids = Object.keys(ptrs);
+    if (ids.length === 2) {
+      var a = ptrs[ids[0]], b = ptrs[ids[1]];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) };
+    }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    var p = ptrs[e.pointerId];
+    if (!p) return;
+    var ids = Object.keys(ptrs);
+    if (ids.length >= 2 && pinch) {
+      ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var a = ptrs[ids[0]], b = ptrs[ids[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      var r = stage.getBoundingClientRect();
+      zoomAt((a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, d / pinch.d);
+      pinch.d = d;
+      return;
+    }
+    view.x += e.clientX - p.x;
+    view.y += e.clientY - p.y;
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    apply();
+  });
+  function endPtr(e) {
+    delete ptrs[e.pointerId];
+    pinch = null;
+    if (!Object.keys(ptrs).length) stage.classList.remove('dragging');
+  }
+  stage.addEventListener('pointerup', endPtr);
+  stage.addEventListener('pointercancel', endPtr);
+  stage.addEventListener('dblclick', fit);
+
+  /* ── 버튼 ── */
+  function stageCenterZoom(f) { zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, f); }
+  bFirst.addEventListener('click', function () { goSpread(0); });
+  bPrev .addEventListener('click', function () { goSpread(spread - 1); });
+  bNext .addEventListener('click', function () { goSpread(spread + 1); });
+  bLast .addEventListener('click', function () { goSpread(lastSpread); });
+  document.getElementById('pabo-go').addEventListener('click', function () { goPage(inp.value); });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') goPage(inp.value); });
+  document.getElementById('pabo-zin').addEventListener('click', function () { stageCenterZoom(1.25); });
+  document.getElementById('pabo-zout').addEventListener('click', function () { stageCenterZoom(1 / 1.25); });
+  document.getElementById('pabo-fit').addEventListener('click', fit);
   document.getElementById('pabo-print').addEventListener('click', function () { window.print(); });
 
   document.addEventListener('keydown', function (e) {
     if (e.target && e.target.tagName === 'INPUT') return;
-    if (e.key === 'ArrowLeft')  go(cur - 1);
-    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft')  goSpread(spread - 1);
+    if (e.key === 'ArrowRight') goSpread(spread + 1);
   });
-  window.addEventListener('resize', applyZoom);
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 120); });
 
   var h = parseInt((location.hash || '').replace('#', ''), 10);
-  if (!isNaN(h) && h >= 1 && h <= total) cur = h;
-  applyZoom();
+  if (!isNaN(h) && h >= 1 && h <= total) spread = Math.floor((h - 1) / 2);
   render();
+  fit();
 })();

@@ -53,6 +53,9 @@
       .page-title-ko { font-size: 24px; }
     }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;500;700&family=Kaisei+Tokumin:wght@500;700&display=swap">
   <link rel="stylesheet" href="pabo.css">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8SZ52M48J"></script>
@@ -152,14 +155,15 @@
       <div class="pabo-tools">
         <button class="pabo-tool" id="pabo-zin"><span class="ic">⊕</span>확대</button>
         <button class="pabo-tool" id="pabo-zout"><span class="ic">⊖</span>축소</button>
+        <button class="pabo-tool" id="pabo-fit"><span class="ic">⤢</span>맞춤</button>
         <button class="pabo-tool" id="pabo-print"><span class="ic">⎙</span>인쇄</button>
       </div>
     </div>
 
     <div class="pabo-stage" id="pabo-stage">
-      <div class="pabo-sheet" id="pabo-sheet" role="img" aria-label="경주김씨파보"></div>
+      <div class="pabo-world" id="pabo-world"></div>
     </div>
-    <p class="pabo-note">종가 소장 『경주김씨파보』(19세기 말)의 판식과 글자 배치를 그대로 옮긴 디지털 파보입니다. 현재 첫 쪽만 수록되어 있으며, 이후 쪽은 순차적으로 추가할 예정입니다. 판독이 어려운 글자는 원본과 대조하여 수정될 수 있습니다.</p>
+    <p class="pabo-note">종가 소장 『경주김씨파보』(19세기 말)의 판식과 글자 배치를 그대로 옮긴 디지털 파보입니다. 현재 첫 쪽만 수록되어 있으며, 이후 쪽은 순차적으로 추가할 예정입니다. 마우스 휠로 확대·축소하고, 드래그하여 이동할 수 있습니다. 판독이 어려운 글자는 원본과 대조하여 수정될 수 있습니다.</p>
   </div><!-- /pabo-wrap -->
 
   <footer class="site-footer">
