@@ -189,9 +189,9 @@ window.PABO_PAGES.push({
     mark: '字',
     folio: '五',
     cells: [
-      { h: 'R', r: 1, c: [['name', '子好說'], ['ko ko2', '호설'], n('參奉'), F, n('配載寧李氏'),
-                          ['name', '女朱鎬'], ['ko ko3', '주호'], n('鎭川人')] },
-      { h: 'L', r: 1, c: [SP, ['name', '女鄭淹'], ['ko ko3', '정엄'], n('光州人')] }
+      { h: 'R', r: 1, c: [['name', '子好說'], ['ko ko2', '호열'], n('參奉'), F, n('配載寧李氏'),
+                          ['name', '婿宋鑢'], ['ko ko3', '송려'], n('鎭川人')] },
+      { h: 'L', r: 1, c: [SP, ['name', '婿鄭淹'], ['ko ko3', '정엄'], n('光州人')] }
     ]
   });
   window.PABO_PAGES.push({
@@ -199,7 +199,7 @@ window.PABO_PAGES.push({
     pdf: 76,
     cells: [
       { h: 'R', r: 2, c: [SP, SP, F, ['name2 sm sm2', '女金麟善'], ['ko ko4m ko4n', '김인선'], n('尚州人')] },
-      { h: 'R', r: 3, c: [n('將仕郎'), ['name up1', '子弘遇'], ['ko ko2 up1', '홍우'], n('早夭'), SP,
+      { h: 'R', r: 3, c: [n('將仕郎'), F, ['name up1', '子弘遇'], ['ko ko2 up1', '홍우'], n('早夭'), F,
                           ['name up1', '子弘弼'], ['ko ko2 up1', '홍필'], n('敎官'),
                           ['name up1', '子弘郁'], ['ko ko2 up1', '홍욱'], n('謚鶴洲'), n('黃海道觀'), n('察使諡亨'),
                           n('瑞山聖巖'), n('書院'), n('配同福吳氏')] },
