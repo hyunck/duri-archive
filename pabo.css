@@ -206,3 +206,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-cell .pabo-col.grp.show { margin-top: calc(-.54cqw + var(--ns, 0cqw)); }
 .pabo-cell .pabo-col.grp .note { margin-top: 0; }
 .pabo-col.grp.wide { padding-left: 1.8cqw; padding-right: 1.8cqw; }
+.pabo-col.grp.wide { height: 13.6cqw; }
