@@ -138,3 +138,6 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
   .pabo-world { position: static; transform: none !important; }
   .pabo-sheet { width: 50% !important; box-shadow: none !important; }
 }
+
+/* 인명 옆 작은 한글 음 */
+.pabo-col.ko { font-size: 1.9cqw; width: 2.6cqw; color: #26407f; letter-spacing: .02em; padding-top: 1.2cqw; -webkit-text-stroke: 0; font-family: 'Song Myung','Noto Serif KR','Nanum Myeongjo','Batang',serif; }
