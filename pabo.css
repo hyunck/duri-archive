@@ -1,0 +1,122 @@
+/* ── 파보(인터넷 족보) 뷰어 ─────────────────────────── */
+.pabo-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 90px; }
+
+/* 상단 도구줄 */
+.pabo-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 14px 22px; margin: 0 auto 22px;
+}
+.pabo-nav {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 999px;
+  background: var(--gold-400); box-shadow: 0 1px 4px rgba(0,0,0,.18);
+}
+.pabo-btn-round {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--gold-600); color: #fff; font-size: 20px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-sans); font-weight: 700; transition: background var(--transition), opacity var(--transition);
+}
+.pabo-btn-round:hover:not(:disabled) { background: var(--gold-700); }
+.pabo-btn-round:disabled { opacity: .35; cursor: default; }
+.pabo-jump {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 6px;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--gold-900);
+}
+.pabo-jump input {
+  width: 54px; height: 32px; text-align: center; border: 1px solid var(--gold-500); border-radius: 16px;
+  background: #fffdf8; color: #222; font: inherit; font-weight: 700;
+}
+.pabo-jump .go {
+  height: 32px; padding: 0 12px; border: 0; border-radius: 16px; cursor: pointer;
+  background: var(--gold-600); color: #fff; font: inherit; font-size: 13px;
+}
+.pabo-jump .go:hover { background: var(--gold-700); }
+.pabo-tools { display: inline-flex; align-items: center; gap: 6px; }
+.pabo-tool {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 52px; padding: 6px 8px; border: 0; background: transparent; cursor: pointer;
+  color: var(--text-primary); font-family: var(--font-sans); font-size: 12px;
+}
+.pabo-tool span.ic { font-size: 22px; line-height: 1; }
+.pabo-tool:hover { color: var(--gold-600); }
+
+/* 무대 */
+.pabo-stage {
+  overflow: auto; padding: 28px 12px 36px; border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.18), transparent 60%),
+    #6d6760;
+  text-align: center;
+}
+[data-theme="dark"] .pabo-stage { background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.06), transparent 60%), #2a2825; }
+
+/* 종이(한 면) */
+.pabo-sheet {
+  --ink: #1b1712;
+  --paper: #eadfc4;
+  container-type: inline-size;
+  position: relative; display: inline-block; text-align: left; vertical-align: top;
+  width: var(--pw, 900px); aspect-ratio: 2340 / 2420;
+  background:
+    radial-gradient(ellipse 18% 9% at 22% 14%, rgba(120,100,70,.20), transparent 70%),
+    radial-gradient(ellipse 14% 7% at 62% 9%,  rgba(120,100,70,.17), transparent 70%),
+    radial-gradient(ellipse 12% 8% at 84% 22%, rgba(150,70,60,.12), transparent 70%),
+    radial-gradient(ellipse 20% 8% at 12% 40%, rgba(120,100,70,.14), transparent 70%),
+    radial-gradient(ellipse 16% 9% at 86% 70%, rgba(150,70,60,.10), transparent 70%),
+    radial-gradient(ellipse 22% 8% at 50% 92%, rgba(120,100,70,.13), transparent 70%),
+    linear-gradient(100deg, #e4d6b6 0%, #eee3c9 38%, #e9dcc0 70%, #dfd0ae 100%);
+  box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 0 0 1px rgba(90,70,40,.25), inset 0 0 6cqw rgba(110,85,50,.20);
+  color: var(--ink);
+  font-family: 'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','Batang','Yu Mincho','MS Mincho','SimSun',serif;
+}
+.pabo-mark  { position: absolute; left: 7.4cqw; top: 1.6cqw; font-size: 3cqw; writing-mode: vertical-rl; }
+.pabo-folio { position: absolute; left: 1.2cqw; top: 80%; font-size: 3.4cqw; font-weight: 700; }
+
+/* 괘선 틀 */
+.pabo-frame {
+  position: absolute; left: 4.4cqw; right: 5.2cqw; top: 6.8cqw; bottom: 4.6cqw;
+  border: .5cqw solid var(--ink);
+  box-shadow: inset 0 0 0 .5cqw transparent, inset 0 0 0 .62cqw rgba(27,23,18,.0);
+}
+.pabo-frame::before {      /* 안쪽 가는 선 */
+  content: ''; position: absolute; inset: .55cqw; border: .12cqw solid var(--ink); pointer-events: none;
+}
+.pabo-grid {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: 1fr 1fr;
+  grid-template-rows: 315fr 330fr 355fr 330fr 345fr 375fr;
+}
+.pabo-hr { position: absolute; left: .55cqw; right: .55cqw; height: 0; border-top: .14cqw solid var(--ink); pointer-events: none; }
+
+/* 칸 */
+.pabo-cell {
+  writing-mode: vertical-rl; text-orientation: mixed;
+  padding: 1cqw 1.2cqw 0; overflow: visible; line-height: 1; white-space: nowrap;
+}
+.pabo-cell.h-R { grid-column: 2; }
+.pabo-cell.h-L { grid-column: 1; }
+.pabo-col { display: block; }
+.pabo-col.sp    { width: 7.2cqw; }
+.pabo-col.title { font-size: 3.9cqw; font-weight: 700; width: 7.2cqw; letter-spacing: .1em; }
+.pabo-col.gen   { font-size: 3.9cqw; font-weight: 700; width: 5.8cqw; letter-spacing: .12em; padding-right: .5cqw; }
+.pabo-col.name  { font-size: 3.9cqw; font-weight: 700; width: 7cqw; letter-spacing: .04em; padding-top: .1cqw; }
+.pabo-col.name2 { font-size: 3.3cqw; font-weight: 700; width: 6.4cqw; letter-spacing: .04em; padding-top: .4cqw; }
+.pabo-col.note  { font-size: 2.3cqw; font-weight: 600; width: 3.2cqw; letter-spacing: .01em; padding-top: .6cqw; }
+
+/* 반응형: 가로폭 좁을 때 도구줄 */
+@media (max-width: 640px) {
+  .pabo-wrap { padding: 18px 10px 70px; }
+  .pabo-stage { padding: 14px 6px 20px; }
+  .pabo-btn-round { width: 36px; height: 36px; font-size: 18px; }
+}
+
+/* 인쇄: 종이만 */
+@media print {
+  .site-header, .site-footer, .mobile-menu-panel, .mobile-menu-overlay, .page-hero, .pabo-toolbar, .pabo-note { display: none !important; }
+  .pabo-wrap { padding: 0; max-width: none; }
+  .pabo-stage { background: none; padding: 0; overflow: visible; }
+  .pabo-sheet { width: 100% !important; box-shadow: none; }
+}
+
+.pabo-note { margin: 18px auto 0; max-width: 760px; font-size: 13.5px; line-height: 1.8; color: var(--text-muted); text-align: center; }
