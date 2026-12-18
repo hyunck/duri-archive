@@ -40,7 +40,7 @@
     if (p.folio) html += '<div class="pabo-folio">' + esc(p.folio) + '</div>';
     html += '<div class="pabo-frame"><div class="pabo-grid">';
     p.cells.forEach(function (cell) {
-      html += '<div class="pabo-cell h-' + cell.h + (cell.cls ? ' ' + cell.cls : '') + '" style="' + (cell.ns ? '--ns:' + cell.ns + 'cqw;' : '') + (cell.pt ? 'padding-top:calc(1cqw + ' + cell.pt + 'cqw);' : '') + 'grid-row:' + (cell.r + 1) + (cell.span ? ' / span ' + cell.span : '') + '">';
+      html += '<div class="pabo-cell h-' + cell.h + (cell.cls ? ' ' + cell.cls : '') + '" style="' + (cell.ns ? '--ns:' + cell.ns + 'cqw;' : '') + (cell.nn ? '--nn:' + cell.nn + 'cqw;' : '') + (cell.nl ? '--nl:' + cell.nl + 'cqw;' : '') + (cell.pt ? 'padding-top:calc(1cqw + ' + cell.pt + 'cqw);' : '') + 'grid-row:' + (cell.r + 1) + (cell.span ? ' / span ' + cell.span : '') + '">';
       cell.c.forEach(function (col) { if (col[0] === 'gap') { html += '<div class="pabo-col" style="width:' + col[1] + 'cqw"></div>'; return; } html += Array.isArray(col[1]) ? '<div class="pabo-col ' + col[0] + '">' + col[1].map(function (s) { return '<div class="pabo-col ' + s[0] + '">' + esc(s[1]) + '</div>'; }).join('') + '</div>' : '<div class="pabo-col ' + col[0] + '">' + esc(col[1]) + (col[2] ? '<small>' + esc(col[2]) + '</small>' : '') + '</div>'; });
       html += '</div>';
     });
