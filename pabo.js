@@ -41,7 +41,7 @@
     html += '<div class="pabo-frame"><div class="pabo-grid">';
     p.cells.forEach(function (cell) {
       html += '<div class="pabo-cell h-' + cell.h + '" style="grid-row:' + (cell.r + 1) + (cell.span ? ' / span ' + cell.span : '') + '">';
-      cell.c.forEach(function (col) { html += '<div class="pabo-col ' + col[0] + '">' + esc(col[1]) + (col[2] ? '<small>' + esc(col[2]) + '</small>' : '') + '</div>'; });
+      cell.c.forEach(function (col) { html += Array.isArray(col[1]) ? '<div class="pabo-col ' + col[0] + '">' + col[1].map(function (s) { return '<div class="pabo-col ' + s[0] + '">' + esc(s[1]) + '</div>'; }).join('') + '</div>' : '<div class="pabo-col ' + col[0] + '">' + esc(col[1]) + (col[2] ? '<small>' + esc(col[2]) + '</small>' : '') + '</div>'; });
       html += '</div>';
     });
     html += '</div>';
