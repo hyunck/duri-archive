@@ -167,3 +167,8 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.ko4 { padding-top: 8.8cqw; }
 .pabo-col.ko3s { padding-top: 6.1cqw; }
 .pabo-col.ko1s { padding-top: 4.6cqw; }
+/* 石 부수 + 오른쪽 글자 조합(폰트에 없는 글자) */
+.pabo-col .cmp2 { display: inline-flex; width: 1em; height: 1em; vertical-align: top; writing-mode: horizontal-tb; line-height: 1; }
+.pabo-col .cmp2 > span { display: block; width: .5em; height: 1em; overflow: visible; white-space: nowrap; transform: scaleX(.66); }
+.pabo-col .cmp2 .a { transform-origin: left center; }
+.pabo-col .cmp2 .b { transform-origin: right center; }
