@@ -154,7 +154,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 
 /* 2쪽 이후 */
 .pabo-cell { position: relative; }
-.pabo-col small { font-size: .5em; letter-spacing: 0; margin-top: .3em; display: inline-block; }
+.pabo-col small { display: inline-block; writing-mode: horizontal-tb; direction: rtl; unicode-bidi: bidi-override; text-align: right; white-space: nowrap; font-size: .5em; letter-spacing: 0; margin-top: .25em; line-height: 1; }   /* 見天 · 見地: 원본처럼 가로쓰기(오른쪽에서 왼쪽) */
 .pabo-col.lab { position: absolute; left: 1.4cqw; top: 1.4cqw; font-size: 3.9cqw; width: 5.8cqw; letter-spacing: .12em; }
 .pabo-col.ko3 { padding-top: 7.4cqw; }
 
