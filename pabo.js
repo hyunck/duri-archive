@@ -52,9 +52,9 @@
     world.innerHTML = sheetHtml(SPREADS[spread][0], 'left') + sheetHtml(SPREADS[spread][1], 'right');
     inp.value = leftNo(spread);
     totEl.textContent = total;
-    bFirst.disabled = bPrev.disabled = spread <= 0;
-    bNext.disabled = bLast.disabled = spread >= lastSpread;
-    sidePrev.disabled = bPrev.disabled; sideNext.disabled = bNext.disabled;
+    var atStart = spread <= 0, atEnd = spread >= lastSpread;   // 책처럼: 왼쪽 버튼 = 다음 쪽(앞으로), 오른쪽 버튼 = 이전 쪽(뒤로)
+    bFirst.disabled = bPrev.disabled = sidePrev.disabled = atEnd;
+    bNext.disabled = bLast.disabled = sideNext.disabled = atStart;
     try { history.replaceState(null, '', '#' + (leftNo(spread))); } catch (e) {}
   }
 
@@ -148,12 +148,12 @@
 
   /* ── 버튼 ── */
   function stageCenterZoom(f) { zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, f); }
-  bFirst.addEventListener('click', function () { goSpread(0); });
-  bPrev .addEventListener('click', function () { goSpread(spread - 1); });
-  bNext .addEventListener('click', function () { goSpread(spread + 1); });
-  bLast .addEventListener('click', function () { goSpread(lastSpread); });
-  sidePrev.addEventListener('click', function () { goSpread(spread - 1); });
-  sideNext.addEventListener('click', function () { goSpread(spread + 1); });
+  bFirst.addEventListener('click', function () { goSpread(lastSpread); });
+  bPrev .addEventListener('click', function () { goSpread(spread + 1); });
+  bNext .addEventListener('click', function () { goSpread(spread - 1); });
+  bLast .addEventListener('click', function () { goSpread(0); });
+  sidePrev.addEventListener('click', function () { goSpread(spread + 1); });
+  sideNext.addEventListener('click', function () { goSpread(spread - 1); });
   document.getElementById('pabo-go').addEventListener('click', function () { goPage(inp.value); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') goPage(inp.value); });
   document.getElementById('pabo-zin').addEventListener('click', function () { stageCenterZoom(1.25); });
@@ -163,8 +163,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.target && e.target.tagName === 'INPUT') return;
-    if (e.key === 'ArrowLeft')  goSpread(spread - 1);
-    if (e.key === 'ArrowRight') goSpread(spread + 1);
+    if (e.key === 'ArrowLeft')  goSpread(spread + 1);
+    if (e.key === 'ArrowRight') goSpread(spread - 1);
   });
   var rt;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 120); });
