@@ -17,7 +17,13 @@
   var sidePrev = document.getElementById('pabo-side-prev');
   var sideNext = document.getElementById('pabo-side-next');
   var ROWS   = [315, 330, 355, 330, 345, 375];
-  var lastSpread = Math.max(0, Math.ceil(total / 2) - 1);
+  // 첫 쪽은 오른쪽에 빈 종이(속표지)를 두고, 이후 쪽은 2쪽씩 짝지어 펼침면을 만든다
+  var SPREADS = [];
+  if (total) SPREADS.push([PAGES[0], null]);
+  for (var q = 1; q < total; q += 2) SPREADS.push([PAGES[q], PAGES[q + 1] || null]);
+  var lastSpread = Math.max(0, SPREADS.length - 1);
+  function leftNo(s) { return s === 0 ? 1 : s * 2; }
+  function spreadOfPage(n) { return n <= 1 ? 0 : 1 + Math.floor((n - 2) / 2); }
 
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
 
@@ -30,7 +36,7 @@
     html += '<div class="pabo-frame"><div class="pabo-grid">';
     p.cells.forEach(function (cell) {
       html += '<div class="pabo-cell h-' + cell.h + '" style="grid-row:' + (cell.r + 1) + (cell.span ? ' / span ' + cell.span : '') + '">';
-      cell.c.forEach(function (col) { html += '<div class="pabo-col ' + col[0] + '">' + esc(col[1]) + '</div>'; });
+      cell.c.forEach(function (col) { html += '<div class="pabo-col ' + col[0] + '">' + esc(col[1]) + (col[2] ? '<small>' + esc(col[2]) + '</small>' : '') + '</div>'; });
       html += '</div>';
     });
     html += '</div>';
@@ -43,25 +49,25 @@
   }
 
   function render() {
-    world.innerHTML = sheetHtml(PAGES[spread * 2], 'left') + sheetHtml(PAGES[spread * 2 + 1], 'right');
-    inp.value = spread * 2 + 1;
+    world.innerHTML = sheetHtml(SPREADS[spread][0], 'left') + sheetHtml(SPREADS[spread][1], 'right');
+    inp.value = leftNo(spread);
     totEl.textContent = total;
     bFirst.disabled = bPrev.disabled = spread <= 0;
     bNext.disabled = bLast.disabled = spread >= lastSpread;
     sidePrev.disabled = bPrev.disabled; sideNext.disabled = bNext.disabled;
-    try { history.replaceState(null, '', '#' + (spread * 2 + 1)); } catch (e) {}
+    try { history.replaceState(null, '', '#' + (leftNo(spread))); } catch (e) {}
   }
 
   function goSpread(s) {
     s = Math.max(0, Math.min(lastSpread, s));
-    if (s === spread) { inp.value = spread * 2 + 1; return; }
+    if (s === spread) { inp.value = leftNo(spread); return; }
     spread = s;
     render();
   }
   function goPage(n) {
     n = parseInt(n, 10);
-    if (isNaN(n)) { inp.value = spread * 2 + 1; return; }
-    goSpread(Math.floor((Math.max(1, n) - 1) / 2));
+    if (isNaN(n)) { inp.value = leftNo(spread); return; }
+    goSpread(spreadOfPage(Math.max(1, n)));
   }
 
   /* ── 확대/축소 · 이동 ── */
@@ -164,7 +170,7 @@
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 120); });
 
   var h = parseInt((location.hash || '').replace('#', ''), 10);
-  if (!isNaN(h) && h >= 1 && h <= total) spread = Math.floor((h - 1) / 2);
+  if (!isNaN(h) && h >= 1 && h <= total) spread = spreadOfPage(h);
   render();
   fit();
 })();
