@@ -533,3 +533,45 @@ window.PABO_PAGES.push({
     ]
   });
 })();
+
+/* ── 20쪽 · 21쪽 (사진: 왼편 21쪽 辰·十三 / 오른편 20쪽) ───────────────────────── */
+(function () {
+  function W(k) { return /\bcut3\b/.test(k) ? 4.4 : /\bcut2\b/.test(k) ? 2.2 : /\bcut\b/.test(k) ? 6 : /\btn\b/.test(k) ? 2.5 : /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
+  function lay(edge, cq, items) {
+    var cur = edge, out = [];
+    items.forEach(function (it) {
+      var col = it[1], w = W(col[0]);
+      if (it[0] !== null) {
+        var g = (cur - (it[0] + w * cq / 2)) / cq;
+        if (g > 0.05) out.push(['gap', Math.round(g * 100) / 100]);
+        cur -= Math.max(g, 0) * cq;
+      }
+      out.push(col);
+      cur -= w * cq;
+    });
+    return out;
+  }
+  function m(t) { return ['note t12', t]; }
+  function e(t) { return ['note t12 upc', t]; }
+  function A(edge, cq) { return function (items) { return lay(edge, cq, items); }; }
+  var R20 = A(1030, 5.59);        // 사진 오른편 면(20쪽): 오른쪽 가장자리
+  var R21 = A(508, 5.37);         // 사진 왼편 면(21쪽): 오른쪽 가장자리
+  var L21 = A(268, 5.37);         // 사진 왼편 면(21쪽): 가운데
+  window.PABO_PAGES.push({
+    no: 20,
+    pdf: 106,
+    mark: '辰',
+    folio: '十三',
+    cells: [
+      { h: 'R', r: 4, ns: 3.4, nn: -0.3, c: R21([[450, ['name', '子承烈']], [428, m('字敬文')], [403, e('庚寅六月')], [385, m('二十二日')], [363, m('生')]]) },
+      { h: 'L', r: 4, c: L21([[80, ['cut cut3', '江陵人']]]) }
+    ]
+  });
+  window.PABO_PAGES.push({
+    no: 21,
+    pdf: 106,
+    cells: [
+      { h: 'R', r: 4, ns: 3.4, nn: -0.3, c: R20([[972, ['name', '子共烈']], [950, m('字敬祐')], [935, e('癸未正月')], [912, m('四日生')], [777, e('配金州李氏')]]) }
+    ]
+  });
+})();
