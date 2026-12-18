@@ -157,3 +157,9 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col small { font-size: .5em; letter-spacing: 0; margin-top: .3em; display: inline-block; }
 .pabo-col.lab { position: absolute; left: 1.4cqw; top: 1.4cqw; font-size: 3.9cqw; width: 5.8cqw; letter-spacing: .12em; }
 .pabo-col.ko3 { padding-top: 7.4cqw; }
+
+/* 폰트에 없는 글자(부수 조합): 氵 + 年 */
+.pabo-col .cmp { position: relative; display: inline-block; width: 1em; height: 1em; vertical-align: top; writing-mode: horizontal-tb; }
+.pabo-col .cmp .l, .pabo-col .cmp .r { position: absolute; top: 0; line-height: 1; }
+.pabo-col .cmp .l { left: .03em; transform: scaleX(.42); transform-origin: left center; }
+.pabo-col .cmp .r { right: 0; transform: scaleX(.68); transform-origin: right center; }

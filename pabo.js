@@ -25,7 +25,10 @@
   function leftNo(s) { return s === 0 ? 1 : s * 2; }
   function spreadOfPage(n) { return n <= 1 ? 0 : 1 + Math.floor((n - 2) / 2); }
 
-  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function esc(s) {
+    return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; })
+      .replace(/\{氵年\}/g, '<span class="cmp" role="img" aria-label="氵年(현재 쓰이지 않는 한자)"><span class="l">氵</span><span class="r">年</span></span>');   // 폰트에 없는 글자는 부수를 조합해 표시
+  }
 
   /* ── 한 면 그리기 ── */
   function sheetHtml(p, side) {
