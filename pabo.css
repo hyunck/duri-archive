@@ -161,5 +161,5 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 /* 폰트에 없는 글자(부수 조합): 氵 + 年 */
 .pabo-col .cmp { position: relative; display: inline-block; width: 1em; height: 1em; vertical-align: top; writing-mode: horizontal-tb; }
 .pabo-col .cmp .l, .pabo-col .cmp .r { position: absolute; top: 0; line-height: 1; }
-.pabo-col .cmp .l { left: .03em; transform: scaleX(.42); transform-origin: left center; }
+.pabo-col .cmp .l { left: .03em; font-family: 'Noto Serif TC','Song Myung',serif; font-weight: 600; transform: scaleX(.8); transform-origin: left center; }
 .pabo-col .cmp .r { right: 0; transform: scaleX(.68); transform-origin: right center; }
