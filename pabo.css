@@ -237,3 +237,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 /* 사진상 도려내어 흐려진(떼어낸) 자리 */
 .pabo-col.cut { width: 6cqw; height: 13.2cqw; margin-top: -.5cqw; box-sizing: border-box; border: .12cqw solid #3a332a; }
 .bx { display: inline-block; border: .12cqw solid #3a332a; padding: 0 .3cqw; margin-top: 0; line-height: 1.05; }
+.pabo-col.sq { transform: translateX(.6cqw); }
