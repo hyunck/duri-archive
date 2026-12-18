@@ -194,3 +194,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.grp .note { visibility: hidden; }
 .pabo-col.grp.show { margin-left: .9cqw; margin-top: -.54cqw; }
 .pabo-col.grp.show .note { visibility: visible; }
+.pabo-cell.dn7 { padding-top: 1.25cqw; }
+.pabo-cell.dn8 { padding-top: 1.9cqw; }
+.pabo-col.note.dn7c { margin-top: .25cqw; }
+.pabo-col.note.dn8c { margin-top: .9cqw; }
