@@ -161,7 +161,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 /* 폰트에 없는 글자(부수 조합): 氵 + 年 */
 .pabo-col .cmp { position: relative; display: inline-block; width: 1em; height: 1em; vertical-align: top; writing-mode: horizontal-tb; }
 .pabo-col .cmp .l, .pabo-col .cmp .r { position: absolute; top: 0; line-height: 1; }
-.pabo-col .cmp .l { left: 0; width: .3em; height: 1em; overflow: hidden; }   /* 淇의 물 수 변만 잘라 사용 */
+.pabo-col .cmp .l { left: 0; width: .245em; height: 1em; overflow: hidden; }   /* 淇의 물 수 변만 잘라 사용 */
 .pabo-col .cmp .l > span { position: absolute; left: 0; top: 0; line-height: 1; white-space: nowrap; }
 .pabo-col .cmp .r { right: 0; transform: scaleX(.7); transform-origin: right center; }
 .pabo-col.ko4 { padding-top: 8.8cqw; }
