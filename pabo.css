@@ -182,3 +182,5 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.note.t9 { width: 2.9cqw; }
 .pabo-col.name.lbl { width: 6cqw; font-size: 3.4cqw; }
 .pabo-col.sp.sp6 { width: 8.4cqw; }
+.pabo-col.note.w48 { width: 4.8cqw; }
+.pabo-col.sp.sp5 { width: 6.2cqw; }
