@@ -251,7 +251,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.cut.cut2 { width: 2.2cqw; margin-right: -.5cqw; }
 .pabo-col.cut.cut3 { width: 4.4cqw; font-size: 2cqw; line-height: 1.05; padding: 1.2cqw 1.15cqw 0 0; margin-top: 0; }
 .pabo-col.cut.cut4 { width: 7.5cqw; margin-top: .06cqw; }
-.pabo-col.ko4c { padding-top: 6cqw; }
+.pabo-col.ko4c { padding-top: 4.2cqw; }
 .pabo-col.ko.kos { transform: translateX(1cqw); }
 .pabo-cell .pabo-col.note.lg { font-size: 2.6cqw; }
 .pabo-col.name.sm0 small { margin-top: 0; }
