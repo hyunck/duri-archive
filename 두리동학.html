@@ -421,6 +421,10 @@
       line-height: 1.65;
     }
 
+    details.fold > summary { cursor: pointer; list-style: none; position: relative; margin-top: 20px; padding: 12px 70px 12px 14px; font-size: 16px; font-weight: 700; color: var(--text-bright); border: 1px solid var(--border-normal); border-radius: var(--radius-sm, 6px); background: var(--bg-subtle); }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary::after { content: "펼치기 ▾"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 400; color: var(--text-muted); }
+    details.fold[open] > summary::after { content: "접기 ▴"; }
     /* ── 두리 명칭 연혁 표 ── */
     .history-table {
       width: 100%;
@@ -742,6 +746,7 @@
           현남면(縣南面) 두리(斗里)는 시간의 흐름에 따라 그 명칭이 변화해 왔는데, 그 명칭의 변화를 정리해보면 아래와 같다. 종가 소장 문서 중 두리에 대한 가장 오래된 기록은 도광 8년(1828)에 제작된 김주형준호구로, 해당 준호구에서 두리는 '현남면 원당리(元堂里)'라는 이름으로 등장한다. 이후 1894년 기록까지 원당리로 유지되는 것을 통해 19세기에 두리 일대가 원당리로 구획되었음을 추정해볼 수 있다. 1846년 소지의 '후동(後洞)'은 행정구역이 아닌 종가가 위치한 '뒷골' 자체를 표현한 것으로 추정된다.
           <br>이후, 1897년(건양 2)의 호적표에서 두리의 행정구역명이 '현남면 후동리(後洞里)'로 바뀐 것을 확인할 수 있다. 이는 1896년에 23부제를 폐지하고 13도 체제로 환원하는 과정에서 행정구역의 개편이 이루어진 것으로 추정해볼 수 있다. 한편, 1903년(광무 7)의 대한제국 전답관계에서 창리(昌里) 성황동(城隍洞) 일대의 밭이 원당(元堂) 원(員)으로 구획되어 있는 것을 확인할 수 있는데, 이는 두리 일대의 전답이 후곡(後谷, 뒷골) 원으로 구획되어 있는 것과 차이를 보인다. 이를 통해 '원당(元堂)'이라는 지명이 두리가 아닌, 두리 뒷골에 접해 있는 창리 성황동에 귀속된 지명임을 추정해볼 수 있다. 만약 이 논리대로라면, 조선 후기에 두리와 창리(또는 창리 성황동 일대)가 원당리라는 이름 아래에 함께 구획되어 있다가 1896년의 행정개편으로 별개의 행정구역으로 분리되었을 가능성도 생각해볼 수 있다.
         </p>
+        <details class="fold"><summary>연도별 두리 명칭 표</summary>
         <table class="history-table">
           <colgroup>
             <col class="col-year">
@@ -808,7 +813,7 @@
             <tr><td data-label="연도">〃</td><td data-label="기재사항">〃</td><td data-label="출처">종가실록(1930)</td><td data-label="기타">김규하 기</td></tr>
             <tr><td data-label="연도">1956년</td><td data-label="기재사항">〃</td><td data-label="출처">부위록(1956)</td><td data-label="기타">김철호</td></tr>
           </tbody>
-        </table>
+        </table></details>
       </div>
     </section>
 
