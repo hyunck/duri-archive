@@ -436,7 +436,7 @@ window.PABO_PAGES.push({
 
 /* ── 16쪽 · 17쪽 (PDF 99~101쪽 사진) ───────────────────────── */
 (function () {
-  function W(k) { return /\btn\b/.test(k) ? 2.5 : /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
+  function W(k) { return /\bcut\b/.test(k) ? 6 : /\btn\b/.test(k) ? 2.5 : /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
   function lay(edge, cq, items) {
     var cur = edge, out = [];
     items.forEach(function (it) {
@@ -474,7 +474,7 @@ window.PABO_PAGES.push({
       { h: 'R', r: 3, nn: -0.92, c: R17([[2215, e('丙辰四月')], [2170, m('二十八日')], [2120, m('生')], [2085, e('己未五月')],
                               [2040, m('十五日卒')], [2005, m('墓□南')], [1965, m('里子坐')],
                               [1840, ['name2', '女咸孝澤']], [1785, m('江陵人')]]) },
-      { h: 'L', r: 3, nn: -0.92, c: L17([[1690, ['name2', '女咸文榮']], [1635, m('江陵人')], [1515, m('坡平人')]]) },
+      { h: 'L', r: 3, nn: -0.92, c: L17([[1690, ['name2', '女咸文榮']], [1635, m('江陵人')], [1547, ['cut', '']], [1465, m('坡平人')]]) },
       { h: 'R', r: 4, ns: 1.695, nn: 0.5, c: R17([[2085, m('父敏周')], [1935, ['name', '子載烈']], [null, k('재열')], [1870, m('字敬心')],
                               [1825, e('哲宗辛酉正')], [1780, m('月九日生')]]) },
       { h: 'L', r: 4, ns: 1.695, c: L17([[1619, e('配延安金氏')], [1569, m('辛酉生甲')], [1524, m('申十二月')], [1479, m('一十六日')],
@@ -490,7 +490,7 @@ window.PABO_PAGES.push({
 
 /* ── 18쪽 · 19쪽 (PDF 103~105쪽 사진) ───────────────────────── */
 (function () {
-  function W(k) { return /\btn\b/.test(k) ? 2.5 : /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
+  function W(k) { return /\bcut\b/.test(k) ? 6 : /\btn\b/.test(k) ? 2.5 : /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
   function lay(edge, cq, items) {
     var cur = edge, out = [];
     items.forEach(function (it) {
