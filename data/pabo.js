@@ -536,7 +536,7 @@ window.PABO_PAGES.push({
 
 /* ── 20쪽 · 21쪽 (사진: 왼편 21쪽 辰·十三 / 오른편 20쪽) ───────────────────────── */
 (function () {
-  function W(k) { return /\bcut3\b/.test(k) ? 4.4 : /\bcut2\b/.test(k) ? 2.2 : /\bcut\b/.test(k) ? 6 : /\btn\b/.test(k) ? 2.5 : /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
+  function W(k) { return /\bcut4\b/.test(k) ? 7.5 : /\bcut3\b/.test(k) ? 4.4 : /\bcut2\b/.test(k) ? 2.2 : /\bcut\b/.test(k) ? 6 : /\btn\b/.test(k) ? 2.5 : /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
   function lay(edge, cq, items) {
     var cur = edge, out = [];
     items.forEach(function (it) {
@@ -564,7 +564,7 @@ window.PABO_PAGES.push({
     folio: '十三',
     cells: [
       { h: 'R', r: 4, ns: 3.4, nn: -0.3, c: R21([[450, ['name', '子承烈']], [428, m('字敬文')], [403, e('庚寅六月')], [385, m('二十二日')], [363, m('生')]]) },
-      { h: 'L', r: 4, c: L21([[80, ['cut cut3', '江陵人']]]) }
+      { h: 'L', r: 4, ns: 3.4, c: L21([[94, ['cut cut4', '']], [62, m('江陵人')]]) }
     ]
   });
   window.PABO_PAGES.push({

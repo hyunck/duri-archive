@@ -250,3 +250,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.strk::after  { left: calc(50% + var(--cx) + var(--b)); }
 .pabo-col.cut.cut2 { width: 2.2cqw; margin-right: -.5cqw; }
 .pabo-col.cut.cut3 { width: 4.4cqw; font-size: 2cqw; line-height: 1.05; padding: 1.2cqw 1.15cqw 0 0; margin-top: 0; }
+.pabo-col.cut.cut4 { width: 7.5cqw; }
