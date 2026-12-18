@@ -200,12 +200,12 @@ window.PABO_PAGES.push({
     cells: [
       { h: 'R', r: 2, c: [SP, SP, F, ['name2 sm sm2', '女金麟善'], ['ko ko4m ko4n', '김인선'], n('尚州人')] },
       { h: 'R', r: 3, c: [n('將仕郎'), F, ['name up1', '子弘遇'], ['ko ko2 up1', '홍우'], n('早夭'), F,
-                          ['name up1', '子弘弼'], ['ko ko2 up1', '홍필'], n('敎官'),
+                          ['name up1', '子弘弼'], ['ko ko2 up1', '홍필'], n('敎官'), ['note w21', ''],
                           ['name up1', '子弘郁'], ['ko ko2 up1', '홍욱'], n('謚鶴洲'), n('黃海道觀'), n('察使諡亨'),
                           n('瑞山聖巖'), n('書院'), n('配同福吳氏')] },
       { h: 'L', r: 3, c: [SP, SP, SP, SP, F, ['name2 sm', '女李信輿'], ['ko ko4m', '이신여'], n('全州人')] },
-      { h: 'R', r: 4, c: [SP, SP, SP, ['sp sp6', ''], ['name up2', '子世珍'], ['ko ko2 up2', '세진']] },
-      { h: 'R', r: 5, c: [SP, SP, SP, ['sp sp6', ''], ['name', '子斗星'], ['ko ko2', '두성']] },
+      { h: 'R', r: 4, c: [SP, SP, SP, ['sp sp6', ''], ['note w21', ''], ['name up2', '子世珍'], ['ko ko2 up2', '세진']] },
+      { h: 'R', r: 5, c: [SP, SP, SP, ['sp sp6', ''], ['note w21', ''], ['name', '子斗星'], ['ko ko2', '두성']] },
       { h: 'L', r: 5, c: [F, ['name', '子斗井'], ['ko ko2', '두정'], SP, ['name', '子斗奎'], ['ko ko2', '두규'],
                           F, ['name', '子斗壁'], ['ko ko2', '두벽']] }
     ]
