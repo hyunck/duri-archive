@@ -92,7 +92,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-sheet.left  { box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 0 0 1px rgba(90,70,40,.25), inset -3.2cqw 0 4cqw -2cqw rgba(90,60,30,.38), inset 0 0 6cqw rgba(110,85,50,.16); }
 .pabo-sheet.right { box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 0 0 1px rgba(90,70,40,.25), inset 3.2cqw 0 4cqw -2cqw rgba(90,60,30,.38), inset 0 0 6cqw rgba(110,85,50,.16); }
 .pabo-mark  { position: absolute; left: 7.4cqw; top: 1.6cqw; font-size: 3cqw; writing-mode: vertical-rl; }
-.pabo-folio { position: absolute; left: .2cqw; top: 80%; font-size: 3.4cqw; font-weight: 400; }
+.pabo-folio { position: absolute; left: .5cqw; top: 80%; font-size: 3.4cqw; font-weight: 400; }
 
 /* 괘선 틀 */
 .pabo-frame {
