@@ -178,3 +178,36 @@ window.PABO_PAGES.push({
     ]
   });
 })();
+
+/* ── 6쪽 · 7쪽 (PDF 75쪽 펼침면, 7쪽은 76쪽 사진 참고) ───────── */
+(function () {
+  var SP = ['sp', ''], F = ['note', ''];
+  function n(t) { return ['note', t]; }
+  window.PABO_PAGES.push({
+    no: 6,
+    pdf: 75,
+    mark: '字',
+    folio: '五',
+    cells: [
+      { h: 'R', r: 1, c: [['name', '子好說'], ['ko ko2', '호설'], n('參奉'), F, n('配載寧李氏'),
+                          ['name', '女朱鎬'], ['ko ko3', '주호'], n('鎭川人')] },
+      { h: 'L', r: 1, c: [SP, ['name', '女鄭淹'], ['ko ko3', '정엄'], n('光州人')] }
+    ]
+  });
+  window.PABO_PAGES.push({
+    no: 7,
+    pdf: 76,
+    cells: [
+      { h: 'R', r: 2, c: [SP, SP, F, ['name', '女金麟善'], ['ko ko4', '김린선'], n('尚州人')] },
+      { h: 'R', r: 3, c: [n('將仕郎'), ['name', '子弘遇'], ['ko ko2', '홍우'], n('早夭'), SP,
+                          ['name', '子弘禹'], ['ko ko2', '홍우'], n('敎官'),
+                          ['name', '子弘郁'], ['ko ko2', '홍욱'], n('謚鶴洲'), n('黃海道觀'), n('察使諡亨'),
+                          n('瑞山聖巖'), n('書院'), n('配同福吳氏')] },
+      { h: 'L', r: 3, c: [SP, SP, SP, SP, F, ['name', '女李信輿'], ['ko ko4', '이신여'], n('全州人')] },
+      { h: 'R', r: 4, c: [SP, SP, SP, SP, SP, ['name', '子世珍'], ['ko ko2', '세진']] },
+      { h: 'R', r: 5, c: [SP, SP, SP, SP, SP, ['name', '子斗星'], ['ko ko2', '두성']] },
+      { h: 'L', r: 5, c: [F, ['name', '子斗井'], ['ko ko2', '두정'], SP, ['name', '子斗奎'], ['ko ko2', '두규'],
+                          F, ['name', '子斗壁'], ['ko ko2', '두벽']] }
+    ]
+  });
+})();
