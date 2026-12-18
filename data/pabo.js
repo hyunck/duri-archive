@@ -518,6 +518,8 @@ window.PABO_PAGES.push({
   window.PABO_PAGES.push({
     no: 18,
     pdf: 103,
+    mark: '昃',
+    folio: '十二',
     cells: [
       { h: 'R', r: 4, ns: 1.37, c: R18([[1282, e('配江陵金氏')], [1215, m('戊辰十月')], [1160, m('十三日生')]]) }
     ]
