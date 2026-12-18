@@ -187,4 +187,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.dn { margin-top: 3.6cqw; }
 .pabo-col small.pre { font-size: .7em; }
 .pabo-col:has(small.pre) { position: relative; }
-.pabo-col small.pre { position: absolute; top: -1.35cqw; left: calc(50% + .2cqw); transform: translateX(-50%); font-size: .62em; white-space: nowrap; line-height: 1; }
+.pabo-col small.pre { position: absolute; top: -1.35cqw; left: calc(50% + .425cqw); transform: translateX(-50%); font-size: .62em; white-space: nowrap; line-height: 1; }
