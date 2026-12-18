@@ -228,6 +228,6 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-cell .pabo-col.name:not(.lbl), .pabo-cell .pabo-col.name2, .pabo-cell .pabo-col.ko { margin-top: var(--nn, 0cqw); }
 .pabo-cell .pabo-col.name.lbl { margin-top: var(--nl, 0cqw); }
 /* 후대에 덧붙여 적은 글 — 원 파보 글씨와 다른 서체로, 구겨 쓴 듯 칸을 넘기기도 한다 */
-.late { font-family: 'Klee One','LXGW WenKai TC','Yuji Boku','KaiTi','Kaiti SC','STKaiti','DFKai-SB','BiauKai','Noto Serif KR','Batang',serif; font-weight: 600; letter-spacing: -.06em; }
+.late { font-family: 'LXGW WenKai TC','Klee One','Yuji Boku','KaiTi','Kaiti SC','STKaiti','DFKai-SB','BiauKai','Noto Serif KR','Batang',serif; font-weight: 700; letter-spacing: -.06em; }
 .pabo-col.tl { transform: rotate(-1.4deg); transform-origin: top center; font-size: 2.3cqw; }
 .pabo-cell .pabo-col.note.tl { margin-top: calc(-7cqw + var(--ns, 0cqw)); }
