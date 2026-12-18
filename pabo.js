@@ -66,7 +66,9 @@
 
   /* ── 확대/축소 · 이동 ── */
   function apply() {
-    world.style.transform = 'translate(' + view.x + 'px,' + view.y + 'px) scale(' + view.k + ')';
+    // 크기는 실제 레이아웃 크기로 키워 글자가 흐려지지 않게 하고, 이동만 transform 으로 처리
+    world.style.setProperty('--sw', (SHEET_W * view.k).toFixed(2) + 'px');
+    world.style.transform = 'translate(' + view.x.toFixed(2) + 'px,' + view.y.toFixed(2) + 'px)';
   }
   function fit() {
     var sw = stage.clientWidth, sh = stage.clientHeight;
@@ -77,7 +79,7 @@
     apply();
   }
   function zoomAt(px, py, factor) {
-    var nk = Math.max(0.15, Math.min(8, view.k * factor));
+    var nk = Math.max(0.15, Math.min(6, view.k * factor));
     var r = nk / view.k;
     view.x = px - (px - view.x) * r;
     view.y = py - (py - view.y) * r;

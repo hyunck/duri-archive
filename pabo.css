@@ -55,7 +55,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
     #78726b;
 }
 .pabo-stage.dragging { cursor: grabbing; }
-.pabo-world { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; transform-origin: 0 0; will-change: transform; }
+.pabo-world { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; transform-origin: 0 0; }
 
 /* 좌우 쪽 이동 화살표 */
 .pabo-side {
@@ -76,7 +76,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
   --paper: #eadfc4;
   container-type: inline-size;
   position: relative; flex: 0 0 auto; text-align: left;
-  width: 900px; aspect-ratio: 2340 / 2420;
+  width: var(--sw, 900px); aspect-ratio: 2340 / 2420;
   background:
     radial-gradient(ellipse 18% 9% at 22% 14%, rgba(120,100,70,.20), transparent 70%),
     radial-gradient(ellipse 14% 7% at 62% 9%,  rgba(120,100,70,.17), transparent 70%),
@@ -117,7 +117,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 }
 .pabo-cell.h-R { grid-column: 2; }
 .pabo-cell.h-L { grid-column: 1; }
-.pabo-col { display: block; -webkit-text-stroke: .018em currentColor; user-select: text; -webkit-user-select: text; cursor: text; }
+.pabo-col { display: block; -webkit-text-stroke: .008em currentColor; user-select: text; -webkit-user-select: text; cursor: text; }
 .pabo-col::selection { background: rgba(70,110,200,.35); -webkit-text-stroke: 0; }
 .pabo-col.sp    { width: 7.2cqw; }
 .pabo-col.title { font-size: 3.9cqw; font-weight: 700; width: 7.2cqw; letter-spacing: .1em; }
