@@ -433,3 +433,56 @@ window.PABO_PAGES.push({
     ]
   });
 })();
+
+/* ── 16쪽 · 17쪽 (PDF 99~101쪽 사진) ───────────────────────── */
+(function () {
+  function W(k) { return /\btn\b/.test(k) ? 2.5 : /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
+  function lay(edge, cq, items) {
+    var cur = edge, out = [];
+    items.forEach(function (it) {
+      var col = it[1], w = W(col[0]);
+      if (it[0] !== null) {
+        var g = (cur - (it[0] + w * cq / 2)) / cq;
+        if (g > 0.05) out.push(['gap', Math.round(g * 100) / 100]);
+        cur -= Math.max(g, 0) * cq;
+      }
+      out.push(col);
+      cur -= w * cq;
+    });
+    return out;
+  }
+  function m(t) { return ['note t12', t]; }
+  function e(t) { return ['note t12 upc', t]; }
+  function k(t) { return ['ko ko2', t]; }
+  function A(edge, cq) { return function (items) { return lay(edge, cq, items); }; }
+  var R16 = A(1115, 11.9), L16 = A(580, 11.9);
+  window.PABO_PAGES.push({
+    no: 16,
+    pdf: 99,
+    cells: [
+      { h: 'R', r: 4, c: R16([[1080, e('戊辰四月')], [1035, m('二日生')]]) },
+      { h: 'R', r: 5, c: R16([[985, ['name', '子圭鉉']], [null, k('규현')], [895, e('巳亥五月')], [840, m('八日生')]]) },
+      { h: 'L', r: 5, c: L16([[490, ['name', '子']], [120, ['name', '子']]]) }
+    ]
+  });
+  var R17 = A(2245, 12.12), L17 = A(1700, 12.12);
+  window.PABO_PAGES.push({
+    no: 17,
+    pdf: 100,
+    cells: [
+      { h: 'R', r: 3, c: R17([[2215, e('丙辰四月')], [2170, m('二十八日')], [2120, m('生')], [2085, e('己未五月')],
+                              [2040, m('十五日卒')], [2005, m('墓□南')], [1965, m('里子坐')],
+                              [1840, ['name2', '女咸孝澤']], [1785, m('江陵人')]]) },
+      { h: 'L', r: 3, c: L17([[1690, ['name2', '女咸文榮']], [1635, m('江陵人')], [1515, m('坡平人')]]) },
+      { h: 'R', r: 4, c: R17([[2085, m('父敏周')], [1935, ['name', '子載烈']], [null, k('재열')], [1870, m('字敬心')],
+                              [1825, e('哲宗辛酉正')], [1780, m('月九日生')]]) },
+      { h: 'L', r: 4, c: L17([[1550, e('配延安金氏')], [1500, m('辛酉生甲')], [1455, m('申十二月')], [1410, m('一十六日')],
+                              [1365, m('卒□墓直')], [1325, m('洞友坐正酉')], [1300, ['note tn', '買于八日巳時']],
+                              [1268, ['note tn', '窆于洪門谷千枝']], [1240, ['note tn', '坐父大鉉']], [1205, m('{繼配}金州李氏')]]) },
+      { h: 'R', r: 5, c: R17([[2080, m('父在根')], [1935, ['name', '子圭夏', '見']], [null, k('규하')], [1890, m('出后')],
+                              [1760, ['name', '子圭英']], [null, k('규영')]]) },
+      { h: 'L', r: 5, c: L17([[1675, m('戊子九月')], [1635, m('九日生')], [1460, e('配江陵咸氏')], [1415, m('辛卯十一')],
+                              [1365, m('月初九日')], [1330, m('生')]]) }
+    ]
+  });
+})();
