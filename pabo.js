@@ -27,6 +27,7 @@
 
   function esc(s) {
     return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; })
+      .replace(/〔↑(.*?)〕/g, '<span class="late up">$1</span>')
       .replace(/〔(.*?)〕/g, '<span class="late">$1</span>')
       .replace(/\{繼配\}/g, '<small class="pre">繼配</small>')
       .replace(/\{石(.)\}/g, '<span class="cmp2" role="img"><span class="a">石</span><span class="b">$1</span></span>')
