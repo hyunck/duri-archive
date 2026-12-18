@@ -210,3 +210,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.note.w33 { width: 3.33cqw; }
 .pabo-col.note.w21 { width: 2.05cqw; }
 .pabo-col.note.w206 { width: 2.06cqw; }
+.pabo-col.note.zz { font-size: 3cqw; width: 3.7cqw; }
