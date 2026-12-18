@@ -233,4 +233,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-cell .pabo-col.note.tl { margin-top: -1cqw; }
 .pabo-cell .pabo-col.note:has(.late.up) { margin-top: calc(var(--ns, 0cqw) - 1.96cqw); }
 .late.up { position: relative; top: -0.74cqw; }
-.vsm { display: inline-block; font-size: .5em; line-height: 1.05; margin-top: .3em; vertical-align: top; position: relative; left: -.1em; }
+.vsm { display: inline-block; font-size: .5em; line-height: 1.05; margin-top: .1em; vertical-align: top; position: relative; left: -3.4em; }
