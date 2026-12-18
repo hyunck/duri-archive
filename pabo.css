@@ -144,3 +144,10 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 /* 子를 뺀 이름 부분의 가운데에 맞춤 (子 한 글자 아래부터) */
 .pabo-col.ko2 { padding-top: 6.3cqw; }
 .pabo-col.ko1 { padding-top: 5.2cqw; }
+
+/* 빈 종이: 괘선만 있는 열(12칸) */
+.pabo-frame { display: block; }
+.pabo-vl { position: absolute; top: .55cqw; bottom: .55cqw; width: 0; border-left: .14cqw solid var(--ink); }
+.pabo-vl:nth-of-type(1){left:8.333%} .pabo-vl:nth-of-type(2){left:16.667%} .pabo-vl:nth-of-type(3){left:25%} .pabo-vl:nth-of-type(4){left:33.333%} .pabo-vl:nth-of-type(5){left:41.667%} .pabo-vl:nth-of-type(6){left:50%} .pabo-vl:nth-of-type(7){left:58.333%} .pabo-vl:nth-of-type(8){left:66.667%} .pabo-vl:nth-of-type(9){left:75%} .pabo-vl:nth-of-type(10){left:83.333%} .pabo-vl:nth-of-type(11){left:91.667%}
+.pabo-sheet.blank .pabo-frame::before { display: none; }
+.pabo-sheet.blank .pabo-frame { border-width: .45cqw; }

@@ -23,7 +23,7 @@
 
   /* ── 한 면 그리기 ── */
   function sheetHtml(p, side) {
-    if (!p) return '<div class="pabo-sheet blank ' + side + '" aria-label="빈 종이"></div>';
+    if (!p) return '<div class="pabo-sheet blank ' + side + '" aria-label="빈 종이"><div class="pabo-frame">' + new Array(12).join('<i class="pabo-vl"></i>') + '</div></div>';
     var html = '<div class="pabo-sheet ' + side + '" role="img" aria-label="경주김씨파보 ' + p.no + '쪽">';
     if (p.mark)  html += '<div class="pabo-mark">' + esc(p.mark) + '</div>';
     if (p.folio) html += '<div class="pabo-folio">' + esc(p.folio) + '</div>';
