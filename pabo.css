@@ -100,7 +100,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-grid {
   position: absolute; inset: 0;
   display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  grid-template-rows: 315fr 330fr 355fr 330fr 345fr 375fr;
+  grid-template-rows: minmax(0, 315fr) minmax(0, 330fr) minmax(0, 355fr) minmax(0, 330fr) minmax(0, 345fr) minmax(0, 375fr);
 }
 .pabo-hr { position: absolute; left: .55cqw; right: .55cqw; height: 0; border-top: .14cqw solid var(--ink); pointer-events: none; }
 
