@@ -221,3 +221,6 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.grp.show.slip { background: #e6d9b7; }
 .pabo-col.note.w21 { width: 2.05cqw; }
 .pabo-col.note.w11 { width: 1.15cqw; }
+.pabo-col.note.t12 { width: 3.5cqw; }
+.pabo-col.note.w47 { width: 4.7cqw; }
+.pabo-col.note.w53 { width: 5.3cqw; }
