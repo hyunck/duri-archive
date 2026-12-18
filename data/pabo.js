@@ -325,6 +325,7 @@ window.PABO_PAGES.push({
   window.PABO_PAGES.push({
     no: 12,
     pdf: 93,
+    folio: '九',
     cells: [
       { h: 'L', r: 2, ns: 1.66, c: [SP, SP, SP, SP, ['note w47', ''], ['name', '子漢翊'], ['ko ko2', '한익'], m('忌三月十')] },
       { h: 'L', r: 3, ns: 1.10, c: [SP, SP, SP, SP, ['note w47', ''], ['name', '子泌柱'], ['ko ko2', '필주'], m('忌正月二')] },
@@ -339,7 +340,6 @@ window.PABO_PAGES.push({
   window.PABO_PAGES.push({
     no: 13,
     pdf: 93,
-    folio: '九',
     cells: [
       { h: 'R', r: 3, ns: 1.04, c: [e('英宗戊寅生'), m('忌閏四月'), m('五日□墓'), m('釜洞西麓'), m('俗號厌洞'), m('時艮生'),
                           ['note w21', ''], m('父春蕃')] },
