@@ -218,3 +218,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.note.w38 { width: 3.8cqw; }
 .pabo-col.note.w35 { width: 3.5cqw; }
 .pabo-col.grp.show.slip { transform: translateY(-6cqw) rotate(3deg); position: relative; z-index: 3; }
+.pabo-col.grp.show.slip { background: #e6d9b7; }
