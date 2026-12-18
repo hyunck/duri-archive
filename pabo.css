@@ -255,3 +255,5 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.ko.kos { transform: translateX(1cqw); }
 .pabo-cell .pabo-col.note.lg { font-size: 2.6cqw; }
 .pabo-col.name.sm0 small { margin-top: 0; }
+.pabo-col.strk3::before, .pabo-col.strk3::after { top: 2.6cqw; }
+.pabo-col.strk4::before, .pabo-col.strk4::after { bottom: auto; height: 3.4cqw; }
