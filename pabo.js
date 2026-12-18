@@ -22,8 +22,10 @@
   if (total) SPREADS.push([PAGES[0], null]);
   for (var q = 1; q < total; q += 2) SPREADS.push([PAGES[q], PAGES[q + 1] || null]);
   var lastSpread = Math.max(0, SPREADS.length - 1);
-  function leftNo(s) { return s === 0 ? 1 : s * 2; }
-  function spreadOfPage(n) { return n <= 1 ? 0 : 1 + Math.floor((n - 2) / 2); }
+  // 책은 오른쪽 → 왼쪽으로 넘어가므로 오른쪽 면이 앞 쪽, 왼쪽 면이 뒤 쪽(더 큰 번호)이다
+  function dispNo(n) { return n <= 1 ? n : (n % 2 === 0 ? n + 1 : n - 1); }   // 자료 순서(n) → 표시 쪽번호
+  function leftNo(s) { return s === 0 ? 1 : s * 2 + 1; }
+  function spreadOfPage(n) { return n <= 1 ? 0 : Math.floor(n / 2); }
 
   function esc(s) {
     return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; })
@@ -39,7 +41,7 @@
   /* ── 한 면 그리기 ── */
   function sheetHtml(p, side) {
     if (!p) return '<div class="pabo-sheet blank ' + side + '" aria-label="빈 종이"><div class="pabo-frame">' + new Array(12).join('<i class="pabo-vl"></i>') + '</div></div>';
-    var html = '<div class="pabo-sheet ' + side + '" role="img" aria-label="경주김씨파보 ' + p.no + '쪽">';
+    var html = '<div class="pabo-sheet ' + side + '" role="img" aria-label="경주김씨파보 ' + dispNo(p.no) + '쪽">';
     if (p.mark)  html += '<div class="pabo-mark">' + esc(p.mark) + '</div>';
     if (p.folio) html += '<div class="pabo-folio">' + esc(p.folio) + '</div>';
     html += '<div class="pabo-frame"><div class="pabo-grid">';
