@@ -339,7 +339,6 @@ window.PABO_PAGES.push({
   window.PABO_PAGES.push({
     no: 13,
     pdf: 93,
-    mark: '日',
     folio: '九',
     cells: [
       { h: 'R', r: 3, ns: 1.04, c: [e('英宗戊寅生'), m('忌閏四月'), m('五日□墓'), m('釜洞西麓'), m('俗號厌洞'), m('時艮生'),
@@ -422,7 +421,6 @@ window.PABO_PAGES.push({
   window.PABO_PAGES.push({
     no: 15,
     pdf: 97,
-    mark: '盈',
     folio: '十一',
     cells: [
       { h: 'R', r: 2, ns: 2.31, c: R5([[2010, m('二日□墓')], [1920, m('大山墓子')], [1815, m('坐')], [1730, e('配延日鄭氏')], [1650, m('忌三月四')],
@@ -476,6 +474,7 @@ window.PABO_PAGES.push({
   window.PABO_PAGES.push({
     no: 17,
     pdf: 100,
+    mark: '盈',
     cells: [
       { h: 'R', r: 3, nn: -0.92, ns: 1.64, c: R17([[2215, e('丙辰四月')], [2170, m('二十八日')], [2120, m('生')], [2085, e('〔己未五月〕')],
                               [2040, m('〔十五日卒〕')], [2005, m('〔墓□南〕')], [1965, m('〔里子坐〕')],
