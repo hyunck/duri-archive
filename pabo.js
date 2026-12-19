@@ -2,7 +2,7 @@
 (function () {
   var PAGES = window.PABO_PAGES || [];
   var total = PAGES.length;
-  var spread = 0;                 // 펼침면 번호 (0부터). 왼쪽 쪽 = PAGES[spread*2], 오른쪽 쪽 = PAGES[spread*2+1]
+  var spread = 0;                 // 화면 번호 (0부터). 좁은 화면은 한 면씩, 그 밖에는 펼침면. 왼쪽 쪽 = PAGES[spread*2], 오른쪽 쪽 = PAGES[spread*2+1]
   var SHEET_W = 900, SHEET_H = 900 * 2420 / 2340;
   var view = { k: 1, x: 0, y: 0 };
 
@@ -21,11 +21,17 @@
   var SPREADS = [];
   if (total) SPREADS.push([PAGES[0], null]);
   for (var q = 1; q < total; q += 2) SPREADS.push([PAGES[q], PAGES[q + 1] || null]);
-  var lastSpread = Math.max(0, SPREADS.length - 1);
+  // 모바일(720px 이하)은 단면: 표시 쪽번호 순서로 한 면씩
+  var mq = window.matchMedia('(max-width: 720px)');
+  var single = mq.matches;
+  var SINGLES = PAGES.slice().sort(function (a, b) { return dispNo(a.no) - dispNo(b.no); });
+  var lastSpread = 0;
+  function setLast() { lastSpread = Math.max(0, (single ? SINGLES.length : SPREADS.length) - 1); }
+  setLast();
   // 책은 오른쪽 → 왼쪽으로 넘어가므로 오른쪽 면이 앞 쪽, 왼쪽 면이 뒤 쪽(더 큰 번호)이다
   function dispNo(n) { return n <= 1 ? n : (n % 2 === 0 ? n + 1 : n - 1); }   // 자료 순서(n) → 표시 쪽번호
-  function leftNo(s) { return s === 0 ? 1 : s * 2 + 1; }
-  function spreadOfPage(n) { return n <= 1 ? 0 : Math.floor(n / 2); }
+  function leftNo(s) { return single ? (SINGLES[s] ? dispNo(SINGLES[s].no) : 1) : (s === 0 ? 1 : s * 2 + 1); }   // 화면에 적는 쪽번호
+  function spreadOfPage(n) { return single ? Math.max(0, Math.min(lastSpread, n - 1)) : (n <= 1 ? 0 : Math.floor(n / 2)); }
 
   function esc(s) {
     return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; })
@@ -60,7 +66,12 @@
   }
 
   function render() {
-    world.innerHTML = sheetHtml(SPREADS[spread][0], 'left') + sheetHtml(SPREADS[spread][1], 'right');
+    if (single) {
+      var p = SINGLES[spread];
+      world.innerHTML = sheetHtml(p, p && (p.no === 1 || p.no % 2 === 0) ? 'left' : 'right');
+    } else {
+      world.innerHTML = sheetHtml(SPREADS[spread][0], 'left') + sheetHtml(SPREADS[spread][1], 'right');
+    }
     inp.value = leftNo(spread);
     totEl.textContent = total;
     var atStart = spread <= 0, atEnd = spread >= lastSpread;   // 책처럼: 왼쪽 버튼 = 다음 쪽(앞으로), 오른쪽 버튼 = 이전 쪽(뒤로)
@@ -89,9 +100,10 @@
   }
   function fit() {
     var sw = stage.clientWidth, sh = stage.clientHeight;
-    var k = Math.min(sw / (SHEET_W * 2 + 24), sh / (SHEET_H + 24));
+    var n = single ? 1 : 2;
+    var k = Math.min(sw / (SHEET_W * n + (single ? 8 : 24)), sh / (SHEET_H + 24));
     view.k = k;
-    view.x = (sw - SHEET_W * 2 * k) / 2;
+    view.x = (sw - SHEET_W * n * k) / 2;
     view.y = (sh - SHEET_H * k) / 2;
     apply();
   }
@@ -179,6 +191,17 @@
   });
   var rt;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 120); });
+
+  // 화면 폭이 바뀌면(회전 등) 보던 쪽을 유지한 채 단면 ↔ 양면 전환
+  function onMode() {
+    var cur = leftNo(spread);
+    single = mq.matches;
+    setLast();
+    spread = Math.min(lastSpread, spreadOfPage(cur));
+    render();
+    fit();
+  }
+  if (mq.addEventListener) mq.addEventListener('change', onMode); else mq.addListener(onMode);
 
   var h = parseInt((location.hash || '').replace('#', ''), 10);
   if (!isNaN(h) && h >= 1 && h <= total) spread = spreadOfPage(h);

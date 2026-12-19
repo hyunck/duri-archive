@@ -128,6 +128,7 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
   .pabo-btn-round { width: 34px; height: 34px; font-size: 18px; }
   .pabo-side { width: 46px; height: 46px; font-size: 30px; }
   .pabo-side.prev { left: 8px; } .pabo-side.next { right: 8px; }
+  .pabo-side { top: auto; bottom: 20px; transform: none; }   /* 단면에서는 화살표가 글을 가리지 않게 아래로 */
 }
 
 /* 인쇄: 종이만 */
