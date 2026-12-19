@@ -185,7 +185,7 @@
     .sebo-tree-toggle:hover { background: var(--gold-600); color: #fff; }
     .sebo-tree-scroll[hidden] { display: none; }
     .pabo-tree { display: flex; overflow: hidden; }
-    .pabo-gen, .pabo-gen-spacer { flex: 0 0 130px; position: relative; }
+    .pabo-gen, .pabo-gen-spacer { flex: 0 0 110px; position: relative; }
     .pabo-view { flex: 1; min-width: 0; overflow-x: auto; }
     .pabo-canvas { position: relative; margin: 0 auto; }
     .pabo-gen-label { position: absolute; left: 20px; display: flex; flex-direction: column; justify-content: center; font-family: var(--font-sans); font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--text-bright); white-space: nowrap; }
@@ -966,20 +966,27 @@
     var PAD_L  = 20, PAD_T  = 20, PAD_B = 24, CARD_H = 50;
     var GOLD   = '#A87C24';
 
-    /* col 2 가 가운데(직계). 형제 위의 아버지는 소수 col 로 자녀 쪽에 맞춘다 */
+    /* col 3 이 가운데(직계). 형제 위의 아버지는 소수 col 로 자녀 쪽에 맞춘다 */
     var nodes = [
-      { id: 'hyegang',   col: 2,   row: 0, kr: '혜강왕', hj: '惠康王' },
-      { id: 'ingwan',    col: 2,   row: 1, kr: '김인관', hj: '金仁琯' },
-      { id: 'jasu',      col: 2,   row: 2, kr: '김자수', hj: '金自粹' },
-      { id: 'yeonghwan', col: 2,   row: 3, kr: '김영환', hj: '金榮煥' },
-      { id: 'yeogyeong', col: 2,   row: 4, kr: '김여경', hj: '金如慶' },
-      { id: 'hantae',    col: 1.5, row: 5, kr: '김한태', hj: '金漢泰' },
-      { id: 'hanik',     col: 4,   row: 5, kr: '김한익', hj: '金漢翊' },
+      { id: 'hyegang',   col: 3,   row: 0, kr: '혜강왕', hj: '惠康王' },
+      { id: 'ingwan',    col: 3,   row: 1, kr: '김인관', hj: '金仁琯' },
+      { id: 'jasu',      col: 3,   row: 2, kr: '김자수', hj: '金自粹' },
+      { id: 'yeonghwan', col: 3,   row: 3, kr: '김영환', hj: '金榮煥' },
+      { id: 'yeogyeong', col: 3,   row: 4, kr: '김여경', hj: '金如慶' },
+      { id: 'hantae',    col: 1.75, row: 5, kr: '김한태', hj: '金漢泰' },
+      { id: 'hanik',     col: 5.5, row: 5, kr: '김한익', hj: '金漢翊' },
       { id: 'yongju',    col: 0,   row: 6, kr: '김용주', hj: '金龍柱' },
       { id: 'suju',      col: 1,   row: 6, kr: '김수주', hj: '金洙柱' },
       { id: 'deokju',    col: 2,   row: 6, kr: '김덕주', hj: '金德柱' },
-      { id: 'yeongju',   col: 3,   row: 6, kr: '김영주', hj: '金英柱' },
-      { id: 'pilju',     col: 4,   row: 6, kr: '김필주', hj: '金泌柱' }
+      { id: 'yeongju',   col: 3.5, row: 6, kr: '김영주', hj: '金英柱' },
+      { id: 'pilju',     col: 5.5, row: 6, kr: '김필주', hj: '金泌柱' },
+      { id: 'noyeon',    col: 0,   row: 7, kr: '김노연', hj: '金魯演' },
+      { id: 'noik',      col: 1,   row: 7, kr: '김노익', hj: '金魯益' },
+      { id: 'nogyeong',  col: 2,   row: 7, kr: '김노경', hj: '金魯敬' },
+      { id: 'nobak',     col: 3,   row: 7, kr: '김노박', hj: '金魯璞' },
+      { id: 'nohong',    col: 4,   row: 7, kr: '김노홍', hj: '金魯弘' },
+      { id: 'nomok',     col: 5,   row: 7, kr: '김노목', hj: '金魯穆' },
+      { id: 'noeon',     col: 6,   row: 7, kr: '김노언', hj: '金魯彦' }
     ];
 
     /* [부모, 자녀들, 점선 여부] */
@@ -990,14 +997,19 @@
       ['yeonghwan', ['yeogyeong']],
       ['yeogyeong', ['hantae', 'hanik']],
       ['hantae',    ['yongju', 'suju', 'deokju', 'yeongju']],
-      ['hanik',     ['pilju']]
+      ['hanik',     ['pilju']],
+      ['yongju',    ['noyeon']],
+      ['suju',      ['noik']],
+      ['deokju',    ['nogyeong']],
+      ['yeongju',   ['nobak', 'nohong']],
+      ['pilju',     ['nomok', 'noeon']]
     ];
 
     function cx(col) { return PAD_L + col * COL_W + CARD_W / 2; }
     function ty(row) { return PAD_T + row * ROW_H; }
 
-    var totalW = PAD_L + 4 * COL_W + CARD_W + PAD_L;
-    var totalH = PAD_T + 6 * ROW_H + CARD_H + PAD_B;
+    var totalW = PAD_L + 6 * COL_W + CARD_W + PAD_L;
+    var totalH = PAD_T + 7 * ROW_H + CARD_H + PAD_B;
 
     var scroll = document.getElementById('pabo-tree-scroll');
     var svg    = document.getElementById('pabo-tree-svg');
@@ -1025,7 +1037,7 @@
     });
 
     /* 세수는 칸 밖, 상자 왼쪽 끝에 행마다 한 번씩 */
-    [['원대조', '遠代祖'], ['시조', '始祖'], ['8세'], ['18세'], ['19세'], ['20세'], ['21세']].forEach(function (g, row) {
+    [['원대조', '遠代祖'], ['시조', '始祖'], ['8세'], ['18세'], ['19세'], ['20세'], ['21세'], ['22세']].forEach(function (g, row) {
       var el = document.createElement('div');
       el.className = 'pabo-gen-label';
       el.style.cssText = 'top:' + ty(row) + 'px;height:' + CARD_H + 'px;';
