@@ -264,3 +264,5 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.note.xp small { font-size: .82em; margin-top: 0; position: relative; top: -1.8cqw; }
 /* 28쪽 子商華: 원본에 덧붙인 종이 */
 .pabo-cell.slip29::before { content: ""; position: absolute; right: 7.5cqw; width: 44cqw; top: .14cqw; bottom: 0; background: rgba(140,110,70,.09); border: .1cqw solid rgba(90,70,40,.22); pointer-events: none; }
+/* 33쪽: 원본에 덧댄 빈 종이 */
+.pabo-cell.slip33::before { content: ""; position: absolute; right: 6cqw; width: 11.6cqw; top: .14cqw; bottom: 0; background: rgba(140,110,70,.09); border: .1cqw solid rgba(90,70,40,.22); pointer-events: none; }
