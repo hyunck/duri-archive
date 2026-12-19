@@ -261,4 +261,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-col.ko.kup { transform: translate(1.8cqw, -4.09cqw); }
 /* 系子(계자) · 系配(계배): 원본의 작은 표시 */
 .pabo-col .xi { position: absolute; transform: translate(105%, .15em); font-size: .55em; line-height: 1; }
-.pabo-col.note.xp small { font-size: .82em; margin-top: 0; }
+.pabo-col.note.xp small { font-size: .82em; margin-top: 0; position: relative; top: -.8cqw; }
