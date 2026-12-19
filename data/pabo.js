@@ -822,3 +822,52 @@ window.PABO_PAGES.push({
     ]
   });
 })();
+
+/* ── 30쪽 · 31쪽 (PDF 123~125: 왼편 31쪽 來·十八 / 오른편 30쪽) ───────────────────────── */
+(function () {
+  function W(k) { return /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : 3.5; }
+  function lay(edge, cq, items) {
+    var cur = edge, out = [];
+    items.forEach(function (it) {
+      var col = it[1], w = W(col[0]);
+      if (it[0] !== null) {
+        var g = (cur - (it[0] + w * cq / 2)) / cq;
+        if (g > 0.05) out.push(['gap', Math.round(g * 100) / 100]);
+        cur -= Math.max(g, 0) * cq;
+      }
+      out.push(col);
+      cur -= w * cq;
+    });
+    return out;
+  }
+  function m(t) { return ['note t12', t]; }
+  function e(t) { return ['note t12 upc', t]; }
+  function k(t) { return ['ko ko2', t]; }
+  function N(t) { return ['name', t]; }
+  function A(edge, cq) { return function (items) { return lay(edge, cq, items); }; }
+  var L = A(1510, 15.8);      // PDF 125 (31쪽)
+  var R = A(1405, 13.7);      // PDF 124 (30쪽)
+  window.PABO_PAGES.push({
+    no: 30,
+    pdf: 125,
+    mark: '來',
+    folio: '十八',
+    cells: [
+      { h: 'R', r: 0, nn: 0.3, c: L([[320, ['name', '瑞喜', '見宙']], [null, ['ko ko2 kup', '서희']]]) },
+      { h: 'R', r: 1, ns: 1.0, nn: 0.3, c: L([[322, N('子商學')], [null, k('상학')], [250, m('字致賢')], [190, e('純祖丙子九')]]) },
+      { h: 'R', r: 2, ns: 1.55, nn: 0.3, c: L([[1490, N('子昌濟')], [null, k('창제')], [320, N('子在濟')], [null, k('재제')], [248, m('字成玉')], [188, e('憲宗辛丑五')]]) },
+      { h: 'R', r: 3, ns: 1.0, nn: 0.3, c: L([[1490, N('子東洙')], [null, k('동수')], [322, N('子東植')], [null, k('동식')], [248, m('字禹五')], [188, e('哲宗癸亥九')]]) },
+      { h: 'R', r: 4, ns: 1.45, nn: 0.3, c: L([[1490, N('子壽烈')], [null, k('수열')], [318, N('子冨烈')], [null, k('부열')], [250, m('字壽如')], [182, m('甲申正月')]]) },
+      /* 다음 쪽으로 이어지는 子 */
+      { h: 'R', r: 5, nn: 0.3, c: L([[318, N('子')]]) }
+    ]
+  });
+  window.PABO_PAGES.push({
+    no: 31,
+    pdf: 124,
+    cells: [
+      { h: 'R', r: 2, nn: 0.3, c: R([[772, N('子宗濟')], [null, k('종제')]]) },
+      { h: 'R', r: 3, nn: 0.3, c: R([[772, N('子東明')], [null, k('동명')]]) }
+    ]
+  });
+})();
