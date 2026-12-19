@@ -269,4 +269,4 @@ body.pabo-page { margin: 0; background: #5d5852; font-family: var(--font-sans); 
 .pabo-cell.slip33::before, .pabo-cell.slip32::before { content: ""; position: absolute; right: 6cqw; width: 11.6cqw; top: .14cqw; bottom: 0; background: rgba(140,110,70,.09); border: .1cqw solid rgba(90,70,40,.22); pointer-events: none; }
 .pabo-cell.slip32::before { right: 72.4cqw; }   /* 마주 보는 면: 같은 크기를 거울 위치에 */
 .pabo-col.name:has(small.pre), .pabo-col.name:has(small.pre) + .pabo-col.ko { position: relative; top: -.83cqw; }   /* 系子~見上을 칸 중앙에 */
-.pabo-cell.slip38::before { content: ""; position: absolute; right: 81.6cqw; width: 5cqw; top: .14cqw; bottom: 0; background: rgba(140,110,70,.09); border: .1cqw solid rgba(90,70,40,.22); pointer-events: none; }
+.pabo-cell.slip38::before { content: ""; position: absolute; right: 83.2cqw; width: 4cqw; top: .14cqw; bottom: 0; background: rgba(140,110,70,.09); border: .1cqw solid rgba(90,70,40,.22); pointer-events: none; }
