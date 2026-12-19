@@ -185,13 +185,15 @@
     .sebo-tree-toggle:hover { background: var(--gold-600); color: #fff; }
     .sebo-tree-scroll[hidden] { display: none; }
     .pabo-tree { display: flex; overflow: hidden; }
-    .pabo-gen, .pabo-gen-spacer { flex: 0 0 110px; position: relative; }
-    .pabo-view { flex: 1; min-width: 0; overflow-x: auto; }
+    .pabo-gen, .pabo-gen-spacer { flex: 0 0 100px; position: relative; }
+    .pabo-gen-spacer { flex-shrink: 1; min-width: 0; }
+    .pabo-view { flex: 1 0 auto; min-width: 0; max-width: calc(100% - 100px); overflow-x: auto; }
     .pabo-canvas { position: relative; margin: 0 auto; }
     .pabo-gen-label { position: absolute; left: 20px; display: flex; flex-direction: column; justify-content: center; font-family: var(--font-sans); font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--text-bright); white-space: nowrap; }
     .pabo-gen-label small { font-size: 12px; font-weight: 600; color: var(--gold-600); }
     @media (max-width: 768px) {
       .pabo-gen { flex-basis: 66px; }
+      .pabo-view { max-width: calc(100% - 66px); }
       .pabo-gen-spacer { display: none; }
       .pabo-gen-label { left: 10px; font-size: 13px; }
       .pabo-gen-label small { font-size: 10px; }
@@ -962,31 +964,40 @@
   <script>
   /* ── 파보(1890년대)의 계보: 점선 = 대(代) 생략, 실선 = 부자 ── */
   (function () {
-    var CARD_W = 82, COL_W = 94, ROW_H = 100;
-    var PAD_L  = 20, PAD_T  = 20, PAD_B = 24, CARD_H = 50;
+    var CARD_W = 70, COL_W = 78, ROW_H = 100;
+    var PAD_L  = 8,  PAD_T  = 20, PAD_B = 24, CARD_H = 50;
     var GOLD   = '#A87C24';
 
-    /* col 3 이 가운데(직계). 형제 위의 아버지는 소수 col 로 자녀 쪽에 맞춘다 */
+    /* col 4.5 가 가운데(직계). 형제 위의 아버지는 소수 col 로 자녀 쪽에 맞춘다 */
     var nodes = [
-      { id: 'hyegang',   col: 3,   row: 0, kr: '혜강왕', hj: '惠康王' },
-      { id: 'ingwan',    col: 3,   row: 1, kr: '김인관', hj: '金仁琯' },
-      { id: 'jasu',      col: 3,   row: 2, kr: '김자수', hj: '金自粹' },
-      { id: 'yeonghwan', col: 3,   row: 3, kr: '김영환', hj: '金榮煥' },
-      { id: 'yeogyeong', col: 3,   row: 4, kr: '김여경', hj: '金如慶' },
-      { id: 'hantae',    col: 1.75, row: 5, kr: '김한태', hj: '金漢泰' },
-      { id: 'hanik',     col: 5.5, row: 5, kr: '김한익', hj: '金漢翊' },
-      { id: 'yongju',    col: 0,   row: 6, kr: '김용주', hj: '金龍柱' },
-      { id: 'suju',      col: 1,   row: 6, kr: '김수주', hj: '金洙柱' },
-      { id: 'deokju',    col: 2,   row: 6, kr: '김덕주', hj: '金德柱' },
-      { id: 'yeongju',   col: 3.5, row: 6, kr: '김영주', hj: '金英柱' },
-      { id: 'pilju',     col: 5.5, row: 6, kr: '김필주', hj: '金泌柱' },
-      { id: 'noyeon',    col: 0,   row: 7, kr: '김노연', hj: '金魯演' },
-      { id: 'noik',      col: 1,   row: 7, kr: '김노익', hj: '金魯益' },
-      { id: 'nogyeong',  col: 2,   row: 7, kr: '김노경', hj: '金魯敬' },
-      { id: 'nobak',     col: 3,   row: 7, kr: '김노박', hj: '金魯璞' },
-      { id: 'nohong',    col: 4,   row: 7, kr: '김노홍', hj: '金魯弘' },
-      { id: 'nomok',     col: 5,   row: 7, kr: '김노목', hj: '金魯穆' },
-      { id: 'noeon',     col: 6,   row: 7, kr: '김노언', hj: '金魯彦' }
+      { id: 'hyegang',   col: 4.5,   row: 0, kr: '혜강왕', hj: '惠康王' },
+      { id: 'ingwan',    col: 4.5,   row: 1, kr: '김인관', hj: '金仁琯' },
+      { id: 'jasu',      col: 4.5,   row: 2, kr: '김자수', hj: '金自粹' },
+      { id: 'yeonghwan', col: 4.5,   row: 3, kr: '김영환', hj: '金榮煥' },
+      { id: 'yeogyeong', col: 4.5,   row: 4, kr: '김여경', hj: '金如慶' },
+      { id: 'hantae',    col: 3.125, row: 5, kr: '김한태', hj: '金漢泰' },
+      { id: 'hanik',     col: 8.5, row: 5, kr: '김한익', hj: '金漢翊' },
+      { id: 'yongju',    col: 0.5,  row: 6, kr: '김용주', hj: '金龍柱' },
+      { id: 'suju',      col: 2.5,  row: 6, kr: '김수주', hj: '金洙柱' },
+      { id: 'deokju',    col: 4,  row: 6, kr: '김덕주', hj: '金德柱' },
+      { id: 'yeongju',   col: 5.75, row: 6, kr: '김영주', hj: '金英柱' },
+      { id: 'pilju',     col: 8.5, row: 6, kr: '김필주', hj: '金泌柱' },
+      { id: 'noyeon',    col: 0.5,  row: 7, kr: '김노연', hj: '金魯演' },
+      { id: 'noik',      col: 2.5,  row: 7, kr: '김노익', hj: '金魯益' },
+      { id: 'nogyeong',  col: 4,  row: 7, kr: '김노경', hj: '金魯敬' },
+      { id: 'nobak',     col: 5,  row: 7, kr: '김노박', hj: '金魯璞' },
+      { id: 'nohong',    col: 6.5,  row: 7, kr: '김노홍', hj: '金魯弘' },
+      { id: 'nomok',     col: 8,  row: 7, kr: '김노목', hj: '金魯穆' },
+      { id: 'noeon',     col: 9,  row: 7, kr: '김노언', hj: '金魯彦' },
+      { id: 'gyeonghui', col: 0,   row: 8, kr: '김경희', hj: '金景喜' },
+      { id: 'seohui',    col: 1,   row: 8, kr: '김서희', hj: '金瑞喜' },
+      { id: 'cheolhui',  col: 2,   row: 8, kr: '김철희', hj: '金喆喜' },
+      { id: 'hwahui',    col: 3,   row: 8, kr: '김화희', hj: '金化喜' },
+      { id: 'jeokhui',   col: 5,   row: 8, kr: '김적희', hj: '金適喜' },
+      { id: 'junghui',   col: 6,   row: 8, kr: '김중희', hj: '金重喜' },
+      { id: 'seokhui',   col: 7,   row: 8, kr: '김석희', hj: '金碩喜' },
+      { id: 'ilhui',     col: 8,   row: 8, kr: '김일희', hj: '金一喜' },
+      { id: 'changhui',  col: 9,   row: 8, kr: '김창희', hj: '金昌喜' }
     ];
 
     /* [부모, 자녀들, 점선 여부] */
@@ -1002,14 +1013,20 @@
       ['suju',      ['noik']],
       ['deokju',    ['nogyeong']],
       ['yeongju',   ['nobak', 'nohong']],
-      ['pilju',     ['nomok', 'noeon']]
+      ['pilju',     ['nomok', 'noeon']],
+      ['noyeon',    ['gyeonghui', 'seohui']],
+      ['noik',      ['cheolhui', 'hwahui']],
+      ['nobak',     ['jeokhui']],
+      ['nohong',    ['junghui', 'seokhui']],
+      ['nomok',     ['ilhui']],
+      ['noeon',     ['changhui']]
     ];
 
     function cx(col) { return PAD_L + col * COL_W + CARD_W / 2; }
     function ty(row) { return PAD_T + row * ROW_H; }
 
-    var totalW = PAD_L + 6 * COL_W + CARD_W + PAD_L;
-    var totalH = PAD_T + 7 * ROW_H + CARD_H + PAD_B;
+    var totalW = PAD_L + 9 * COL_W + CARD_W + PAD_L;
+    var totalH = PAD_T + 8 * ROW_H + CARD_H + PAD_B;
 
     var scroll = document.getElementById('pabo-tree-scroll');
     var svg    = document.getElementById('pabo-tree-svg');
@@ -1037,7 +1054,7 @@
     });
 
     /* 세수는 칸 밖, 상자 왼쪽 끝에 행마다 한 번씩 */
-    [['원대조', '遠代祖'], ['시조', '始祖'], ['8세'], ['18세'], ['19세'], ['20세'], ['21세'], ['22세']].forEach(function (g, row) {
+    [['원대조', '遠代祖'], ['시조', '始祖'], ['8세'], ['18세'], ['19세'], ['20세'], ['21세'], ['22세'], ['23세']].forEach(function (g, row) {
       var el = document.createElement('div');
       el.className = 'pabo-gen-label';
       el.style.cssText = 'top:' + ty(row) + 'px;height:' + CARD_H + 'px;';
