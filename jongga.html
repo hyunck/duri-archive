@@ -883,7 +883,7 @@
       var div = document.createElement('div');
       div.className = 'mp-card';
       var extra = (n.id === 'yeogyeong') ? 'border-color:var(--gold-600);' : '';
-      if (n.grey) extra += 'background:color-mix(in srgb, var(--text-secondary) 14%, var(--bg-card, var(--bg-body)));';
+      if (n.grey) extra += 'background:color-mix(in srgb, var(--text-secondary) 8%, var(--bg-card, var(--bg-body)));';
       div.style.cssText = 'left:' + (PAD_L + n.col * COL_W) + 'px;top:' + ty(n.row) + 'px;width:' + CARD_W + 'px;' + extra;
       div.innerHTML =
         (n.tag ? '<span class="mp-tag">' + n.tag + '</span>' : '') +
