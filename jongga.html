@@ -827,8 +827,8 @@
       { id: 'im',        col: 6, row: 1, kr: '김임',   hj: '金任' },
       { id: 'yangpil',   col: 4, row: 2, kr: '김양필', hj: '金良弼' },
       { id: 'jik',       col: 4, row: 3, kr: '김직',   hj: '金直' },
-      { id: 'deogeun',   col: 4, row: 4, kr: '김덕은', hj: '金德垠' },
-      { id: 'pilsong',   col: 4, row: 5, kr: '김필숭', hj: '金弼崇' },
+      { id: 'deogeun',   col: 4, row: 4, kr: '김덕은', hj: '金德垠', grey: true },
+      { id: 'pilsong',   col: 4, row: 5, kr: '김필숭', hj: '金弼崇', grey: true },
       { id: 'eonbin',    col: 4, row: 6, kr: '김언빈', hj: '金彦賓' },
       { id: 'saengbaek', col: 1, row: 7, kr: '김생백', hj: '金生白' },
       { id: 'yunbaek',   col: 4, row: 7, kr: '김윤백', hj: '金允白' },
@@ -883,6 +883,7 @@
       var div = document.createElement('div');
       div.className = 'mp-card';
       var extra = (n.id === 'yeogyeong') ? 'border-color:var(--gold-600);' : '';
+      if (n.grey) extra += 'background:color-mix(in srgb, var(--text-secondary) 14%, var(--bg-card, var(--bg-body)));';
       div.style.cssText = 'left:' + (PAD_L + n.col * COL_W) + 'px;top:' + ty(n.row) + 'px;width:' + CARD_W + 'px;' + extra;
       div.innerHTML =
         (n.tag ? '<span class="mp-tag">' + n.tag + '</span>' : '') +
