@@ -933,3 +933,56 @@ window.PABO_PAGES.push({
     ]
   });
 })();
+
+/* ── 34쪽 · 35쪽 (PDF 129~131: 왼편 35쪽 往·二十 / 오른편 34쪽) ───────────────────────── */
+(function () {
+  function W(k) { return /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : 2.5; }
+  function lay(edge, cq, items) {
+    var cur = edge, out = [];
+    items.forEach(function (it) {
+      var col = it[1], w = W(col[0]);
+      if (it[0] !== null) {
+        var g = (cur - (it[0] + w * cq / 2)) / cq;
+        if (g > 0.05) out.push(['gap', Math.round(g * 100) / 100]);
+        cur -= Math.max(g, 0) * cq;
+      }
+      out.push(col);
+      cur -= w * cq;
+    });
+    return out;
+  }
+  function m(t) { return ['note tn', t]; }
+  function e(t) { return ['note tn upc', t]; }
+  function k(t) { return ['ko ko2', t]; }
+  function N(t) { return ['name', t]; }
+  function A(edge, cq) { return function (items) { return lay(edge, cq, items); }; }
+  var L = A(1515, 15.8);      // PDF 131 (35쪽)
+  var R = A(1410, 15.2);      // PDF 130 (34쪽)
+  window.PABO_PAGES.push({
+    no: 34,
+    pdf: 131,
+    mark: '往',
+    folio: '二十',
+    cells: [
+      /* 子東根의 配(앞 쪽에서 이어짐) · 子東卨 (玄五) · 女林大善 */
+      { h: 'R', r: 3, ns: 1.55, nn: -0.75, c: L([[1480, e('配寧越嚴氏')], [1418, m('庚午正月')], [1365, m('十五日生')], [1160, m('父柱國')],
+                              [1068, N('子東卨')], [null, k('동설')], [1008, m('字玄五')], [948, m('丙子七月')], [890, m('六日生')],
+                              [688, e('配江陵咸氏')], [630, m('丁丑五月')], [585, m('六日生')], [420, m('父炳翊')],
+                              [250, ['name2', '女林大善']], [null, ['ko ko4c', '임대선']], [190, m('平澤人')]]) },
+      /* 子明烈 */
+      { h: 'R', r: 4, ns: 1.85, nn: 0.3, c: L([[1062, N('子明烈')], [null, k('명렬')], [950, m('庚子正月')], [890, m('二十日生')]]) }
+    ]
+  });
+  window.PABO_PAGES.push({
+    no: 35,
+    pdf: 130,
+    cells: [
+      /* 父順復(앞 쪽에서 이어짐) · 子東根 (敬五) */
+      { h: 'R', r: 3, ns: 1.5, nn: 0.3, c: R([[1235, m('父順復')], [570, N('子東根')], [null, k('동근')], [495, m('字敬五')], [440, m('癸酉二月')], [385, m('二十三日')],
+                              [328, m('生庚寅四')], [272, m('月十七日')], [220, m('卒□墓浦')], [172, m('梅先塋下')], [135, m('辛坐')]]) },
+      /* 子 · 系子聖烈 (聖如) */
+      { h: 'R', r: 4, ns: 1.85, nn: -0.6, c: R([[1395, m('二十日生')], [1050, N('子')],
+                              [550, ['name sm0', '{系}子聖烈', '見上']], [null, k('성렬')], [488, m('字聖如')], [433, m('癸巳十月')], [375, m('七日生')]]) }
+    ]
+  });
+})();
