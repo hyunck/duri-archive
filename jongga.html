@@ -180,6 +180,10 @@
       position: sticky;
       left: 0;
     }
+    .sebo-tree-caption-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .sebo-tree-toggle { font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--gold-600); background: var(--bg-card, var(--bg-body)); border: 1px solid var(--gold-600); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+    .sebo-tree-toggle:hover { background: var(--gold-600); color: #fff; }
+    .sebo-tree-scroll[hidden] { display: none; }
     .sebo-tree-scroll {
       position: relative;
       overflow: auto;
@@ -446,10 +450,16 @@
         <p>
           위의 과정을 통해 확정된 김여경 윗대의 계보는 아래와 같다.
         </p>
-        <div class="sebo-tree-wrap" role="img" aria-label="확정 계보도: 김영원에서 김여경까지">
-          <div class="sebo-tree-caption">▸ 김여경 상대의 계보 (상촌공파 족보)</div>
+        <div class="sebo-tree-wrap" role="group" aria-label="김여경 상대의 계보도">
+          <div class="sebo-tree-caption sebo-tree-caption-row">
+            <span id="lineage-title">▸ 김여경 상대의 계보 (상촌공파 족보)</span>
+            <button type="button" class="sebo-tree-toggle" id="lineage-toggle">파보의 계보(1890년대) 보기</button>
+          </div>
           <div class="sebo-tree-scroll" id="confirmed-tree-scroll">
             <svg id="confirmed-tree-svg" style="position:absolute;top:0;left:0;pointer-events:none;" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="sebo-tree-scroll" id="pabo-tree-scroll" hidden>
+            <svg id="pabo-tree-svg" style="position:absolute;top:0;left:0;pointer-events:none;" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
         </div>
 
@@ -929,6 +939,108 @@
         seg(lx,  mid,  rx,  mid);
         cs.forEach(function (c) { seg(cx(c.col), mid, cx(c.col), cT); });
       }
+    });
+  })();
+  </script>
+
+  <script>
+  /* ── 파보(1890년대)의 계보: 점선 = 대(代) 생략, 실선 = 부자 ── */
+  (function () {
+    var CARD_W = 82, COL_W = 94, ROW_H = 100;
+    var PAD_L  = 20, PAD_T  = 20, PAD_B = 24, CARD_H = 50;
+    var GOLD   = '#A87C24';
+
+    /* col 2 가 가운데(직계). 형제 위의 아버지는 소수 col 로 자녀 쪽에 맞춘다 */
+    var nodes = [
+      { id: 'hyegang',   col: 2,   row: 0, kr: '혜강왕', hj: '惠康王' },
+      { id: 'ingwan',    col: 2,   row: 1, kr: '김인관', hj: '金仁琯' },
+      { id: 'jasu',      col: 2,   row: 2, kr: '김자수', hj: '金自粹' },
+      { id: 'yeonghwan', col: 2,   row: 3, kr: '김영환', hj: '金榮煥' },
+      { id: 'yeogyeong', col: 2,   row: 4, kr: '김여경', hj: '金如慶' },
+      { id: 'hantae',    col: 1.5, row: 5, kr: '김한태', hj: '金漢泰' },
+      { id: 'hanik',     col: 4,   row: 5, kr: '김한익', hj: '金漢翊' },
+      { id: 'yongju',    col: 0,   row: 6, kr: '김용주', hj: '金龍柱' },
+      { id: 'suju',      col: 1,   row: 6, kr: '김수주', hj: '金洙柱' },
+      { id: 'deokju',    col: 2,   row: 6, kr: '김덕주', hj: '金德柱' },
+      { id: 'yeongju',   col: 3,   row: 6, kr: '김영주', hj: '金英柱' },
+      { id: 'pilju',     col: 4,   row: 6, kr: '김필주', hj: '金泌柱' }
+    ];
+
+    /* [부모, 자녀들, 점선 여부] */
+    var LINKS = [
+      ['hyegang',   ['ingwan'], true],
+      ['ingwan',    ['jasu'], true],
+      ['jasu',      ['yeonghwan'], true],
+      ['yeonghwan', ['yeogyeong']],
+      ['yeogyeong', ['hantae', 'hanik']],
+      ['hantae',    ['yongju', 'suju', 'deokju', 'yeongju']],
+      ['hanik',     ['pilju']]
+    ];
+
+    function cx(col) { return PAD_L + col * COL_W + CARD_W / 2; }
+    function ty(row) { return PAD_T + row * ROW_H; }
+
+    var totalW = PAD_L + 4 * COL_W + CARD_W + PAD_L;
+    var totalH = PAD_T + 6 * ROW_H + CARD_H + PAD_B;
+
+    var scroll = document.getElementById('pabo-tree-scroll');
+    var svg    = document.getElementById('pabo-tree-svg');
+    var other  = document.getElementById('confirmed-tree-scroll');
+    var btn    = document.getElementById('lineage-toggle');
+    var title  = document.getElementById('lineage-title');
+    if (!scroll || !svg || !other || !btn) return;
+    scroll.style.width  = totalW + 'px';
+    scroll.style.height = totalH + 'px';
+    scroll.style.margin = '0 auto';
+    svg.setAttribute('width',  totalW);
+    svg.setAttribute('height', totalH);
+
+    var map = {};
+    nodes.forEach(function (n) {
+      map[n.id] = n;
+      var div = document.createElement('div');
+      div.className = 'mp-card';
+      var extra = (n.id === 'yeogyeong') ? 'border-color:var(--gold-600);' : '';
+      div.style.cssText = 'left:' + (PAD_L + n.col * COL_W) + 'px;top:' + ty(n.row) + 'px;width:' + CARD_W + 'px;' + extra;
+      div.innerHTML = '<div class="mp-kr">' + n.kr + '</div><div class="mp-hj">' + n.hj + '</div>';
+      scroll.appendChild(div);
+    });
+
+    function seg(x1, y1, x2, y2, dotted) {
+      var l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l.setAttribute('x1', x1); l.setAttribute('y1', y1);
+      l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+      l.setAttribute('stroke', GOLD);
+      l.setAttribute('stroke-width', '1.5');
+      if (dotted) l.setAttribute('stroke-dasharray', '3 4');
+      svg.appendChild(l);
+    }
+
+    LINKS.forEach(function (link) {
+      var p    = map[link[0]];
+      var cs   = link[1].map(function (id) { return map[id]; });
+      var pBot = ty(p.row) + CARD_H;
+      var cT   = ty(cs[0].row);
+      var mid  = (pBot + cT) / 2;
+      var xs   = cs.map(function (c) { return cx(c.col); }).concat(cx(p.col));
+      if (xs.every(function (x) { return x === xs[0]; })) {
+        seg(xs[0], pBot, xs[0], cT, link[2]);
+        return;
+      }
+      seg(cx(p.col), pBot, cx(p.col), mid);
+      seg(Math.min.apply(null, xs), mid, Math.max.apply(null, xs), mid);
+      cs.forEach(function (c) { seg(cx(c.col), mid, cx(c.col), cT); });
+    });
+
+    /* 족보 ↔ 파보 전환 */
+    btn.addEventListener('click', function () {
+      var showPabo = scroll.hidden;
+      scroll.hidden = !showPabo;
+      other.hidden  = showPabo;
+      title.textContent = showPabo ? '▸ 파보의 계보 (1890년대)' : '▸ 김여경 상대의 계보 (상촌공파 족보)';
+      btn.textContent   = showPabo ? '상촌공파 족보의 계보 보기' : '파보의 계보(1890년대) 보기';
+      var box = scroll.parentElement;
+      box.scrollLeft = ((showPabo ? scroll : other).offsetWidth - box.clientWidth) / 2;
     });
   })();
   </script>
