@@ -184,6 +184,18 @@
     .sebo-tree-toggle { font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--gold-600); background: var(--bg-card, var(--bg-body)); border: 1px solid var(--gold-600); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
     .sebo-tree-toggle:hover { background: var(--gold-600); color: #fff; }
     .sebo-tree-scroll[hidden] { display: none; }
+    .pabo-tree { display: flex; overflow: hidden; }
+    .pabo-gen, .pabo-gen-spacer { flex: 0 0 130px; position: relative; }
+    .pabo-view { flex: 1; min-width: 0; overflow-x: auto; }
+    .pabo-canvas { position: relative; margin: 0 auto; }
+    .pabo-gen-label { position: absolute; left: 20px; display: flex; flex-direction: column; justify-content: center; font-family: var(--font-sans); font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--text-bright); white-space: nowrap; }
+    .pabo-gen-label small { font-size: 13px; font-weight: 600; color: var(--gold-600); }
+    @media (max-width: 768px) {
+      .pabo-gen { flex-basis: 66px; }
+      .pabo-gen-spacer { display: none; }
+      .pabo-gen-label { left: 10px; font-size: 14px; }
+      .pabo-gen-label small { font-size: 11px; }
+    }
     .sebo-tree-scroll {
       position: relative;
       overflow: auto;
@@ -458,8 +470,12 @@
           <div class="sebo-tree-scroll" id="confirmed-tree-scroll">
             <svg id="confirmed-tree-svg" style="position:absolute;top:0;left:0;pointer-events:none;" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
-          <div class="sebo-tree-scroll" id="pabo-tree-scroll" hidden>
-            <svg id="pabo-tree-svg" style="position:absolute;top:0;left:0;pointer-events:none;" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="sebo-tree-scroll pabo-tree" id="pabo-tree-scroll" hidden>
+            <div class="pabo-gen" id="pabo-gen"></div>
+            <div class="pabo-view" id="pabo-view"><div class="pabo-canvas" id="pabo-canvas">
+              <svg id="pabo-tree-svg" style="position:absolute;top:0;left:0;pointer-events:none;" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div></div>
+            <div class="pabo-gen-spacer"></div>
           </div>
         </div>
 
@@ -947,23 +963,23 @@
   /* ── 파보(1890년대)의 계보: 점선 = 대(代) 생략, 실선 = 부자 ── */
   (function () {
     var CARD_W = 82, COL_W = 94, ROW_H = 100;
-    var PAD_L  = 20, PAD_T  = 20, PAD_B = 24, CARD_H = 73;
+    var PAD_L  = 20, PAD_T  = 20, PAD_B = 24, CARD_H = 50;
     var GOLD   = '#A87C24';
 
     /* col 2 가 가운데(직계). 형제 위의 아버지는 소수 col 로 자녀 쪽에 맞춘다 */
     var nodes = [
-      { id: 'hyegang',   col: 2,   row: 0, kr: '혜강왕', hj: '惠康王', ja: '원대조(遠代祖)' },
-      { id: 'ingwan',    col: 2,   row: 1, kr: '김인관', hj: '金仁琯', ja: '시조(始祖)' },
-      { id: 'jasu',      col: 2,   row: 2, kr: '김자수', hj: '金自粹', ja: '8세' },
-      { id: 'yeonghwan', col: 2,   row: 3, kr: '김영환', hj: '金榮煥', ja: '18세' },
-      { id: 'yeogyeong', col: 2,   row: 4, kr: '김여경', hj: '金如慶', ja: '19세' },
-      { id: 'hantae',    col: 1.5, row: 5, kr: '김한태', hj: '金漢泰', ja: '20세' },
-      { id: 'hanik',     col: 4,   row: 5, kr: '김한익', hj: '金漢翊', ja: '20세' },
-      { id: 'yongju',    col: 0,   row: 6, kr: '김용주', hj: '金龍柱', ja: '21세' },
-      { id: 'suju',      col: 1,   row: 6, kr: '김수주', hj: '金洙柱', ja: '21세' },
-      { id: 'deokju',    col: 2,   row: 6, kr: '김덕주', hj: '金德柱', ja: '21세' },
-      { id: 'yeongju',   col: 3,   row: 6, kr: '김영주', hj: '金英柱', ja: '21세' },
-      { id: 'pilju',     col: 4,   row: 6, kr: '김필주', hj: '金泌柱', ja: '21세' }
+      { id: 'hyegang',   col: 2,   row: 0, kr: '혜강왕', hj: '惠康王' },
+      { id: 'ingwan',    col: 2,   row: 1, kr: '김인관', hj: '金仁琯' },
+      { id: 'jasu',      col: 2,   row: 2, kr: '김자수', hj: '金自粹' },
+      { id: 'yeonghwan', col: 2,   row: 3, kr: '김영환', hj: '金榮煥' },
+      { id: 'yeogyeong', col: 2,   row: 4, kr: '김여경', hj: '金如慶' },
+      { id: 'hantae',    col: 1.5, row: 5, kr: '김한태', hj: '金漢泰' },
+      { id: 'hanik',     col: 4,   row: 5, kr: '김한익', hj: '金漢翊' },
+      { id: 'yongju',    col: 0,   row: 6, kr: '김용주', hj: '金龍柱' },
+      { id: 'suju',      col: 1,   row: 6, kr: '김수주', hj: '金洙柱' },
+      { id: 'deokju',    col: 2,   row: 6, kr: '김덕주', hj: '金德柱' },
+      { id: 'yeongju',   col: 3,   row: 6, kr: '김영주', hj: '金英柱' },
+      { id: 'pilju',     col: 4,   row: 6, kr: '김필주', hj: '金泌柱' }
     ];
 
     /* [부모, 자녀들, 점선 여부] */
@@ -985,13 +1001,15 @@
 
     var scroll = document.getElementById('pabo-tree-scroll');
     var svg    = document.getElementById('pabo-tree-svg');
+    var view   = document.getElementById('pabo-view');
+    var canvas = document.getElementById('pabo-canvas');
+    var gen    = document.getElementById('pabo-gen');
     var other  = document.getElementById('confirmed-tree-scroll');
     var btn    = document.getElementById('lineage-toggle');
     var title  = document.getElementById('lineage-title');
     if (!scroll || !svg || !other || !btn) return;
-    scroll.style.width  = totalW + 'px';
-    scroll.style.height = totalH + 'px';
-    scroll.style.margin = '0 auto';
+    canvas.style.width  = totalW + 'px';
+    canvas.style.height = totalH + 'px';
     svg.setAttribute('width',  totalW);
     svg.setAttribute('height', totalH);
 
@@ -1002,8 +1020,17 @@
       div.className = 'mp-card';
       var extra = (n.id === 'yeogyeong') ? 'border-color:var(--gold-600);' : '';
       div.style.cssText = 'left:' + (PAD_L + n.col * COL_W) + 'px;top:' + ty(n.row) + 'px;width:' + CARD_W + 'px;' + extra;
-      div.innerHTML = '<div class="mp-kr">' + n.kr + '</div><div class="mp-hj">' + n.hj + '</div><div class="mp-ja" style="white-space:nowrap;margin-left:-6px;margin-right:-6px">' + n.ja + '</div>';
-      scroll.appendChild(div);
+      div.innerHTML = '<div class="mp-kr">' + n.kr + '</div><div class="mp-hj">' + n.hj + '</div>';
+      canvas.appendChild(div);
+    });
+
+    /* 세수는 칸 밖, 상자 왼쪽 끝에 행마다 한 번씩 */
+    [['원대조', '遠代祖'], ['시조', '始祖'], ['8세'], ['18세'], ['19세'], ['20세'], ['21세']].forEach(function (g, row) {
+      var el = document.createElement('div');
+      el.className = 'pabo-gen-label';
+      el.style.cssText = 'top:' + ty(row) + 'px;height:' + CARD_H + 'px;';
+      el.innerHTML = g[0] + (g[1] ? '<small>(' + g[1] + ')</small>' : '');
+      gen.appendChild(el);
     });
 
     function seg(x1, y1, x2, y2, dotted) {
@@ -1040,7 +1067,8 @@
       title.textContent = showPabo ? '▸ 경주김씨파보의 계보 (1890년대)' : '▸ 김여경 상대의 계보 (상촌공파 족보)';
       btn.textContent   = showPabo ? '상촌공파 족보의 계보 보기' : '파보의 계보(1890년대) 보기';
       var box = scroll.parentElement;
-      box.scrollLeft = ((showPabo ? scroll : other).offsetWidth - box.clientWidth) / 2;
+      box.scrollLeft = showPabo ? 0 : (other.offsetWidth - box.clientWidth) / 2;
+      if (showPabo) view.scrollLeft = (totalW - view.clientWidth) / 2;
     });
   })();
   </script>
