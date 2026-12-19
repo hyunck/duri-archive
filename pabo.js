@@ -40,6 +40,7 @@
       .replace(/〔↑(.*?)〕/g, '<span class="late up">$1</span>')
       .replace(/〔(.*?)〕/g, '<span class="late">$1</span>')
       .replace(/\{繼配\}/g, '<small class="pre">繼配</small>')
+      .replace(/\{系\}/g, '<span class="xi">系</span>')
       .replace(/\{石(.)\}/g, '<span class="cmp2" role="img"><span class="a">石</span><span class="b">$1</span></span>')
       .replace(/\{氵年\}/g, '<span class="cmp" role="img" aria-label="氵年(현재 쓰이지 않는 한자)"><span class="l"><span>淇</span></span><span class="r">年</span></span>');   // 폰트에 없는 글자는 부수를 조합해 표시
   }

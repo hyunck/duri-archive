@@ -695,3 +695,63 @@ window.PABO_PAGES.push({
     ]
   });
 })();
+
+/* ── 26쪽 · 27쪽 (PDF 116~118: 왼편 27쪽 張·十六 / 오른편 26쪽) ───────────────────────── */
+(function () {
+  function W(k) { return /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\btn\b/.test(k) ? 2.5 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
+  function lay(edge, cq, items) {
+    var cur = edge, out = [];
+    items.forEach(function (it) {
+      var col = it[1], w = W(col[0]);
+      if (it[0] !== null) {
+        var g = (cur - (it[0] + w * cq / 2)) / cq;
+        if (g > 0.05) out.push(['gap', Math.round(g * 100) / 100]);
+        cur -= Math.max(g, 0) * cq;
+      }
+      out.push(col);
+      cur -= w * cq;
+    });
+    return out;
+  }
+  function m(t) { return ['note tn', t]; }
+  function e(t) { return ['note tn upc', t]; }
+  function d(t) { return ['note t12', t]; }
+  function k(t) { return ['ko ko2', t]; }
+  function son(t) { return ['name2', t]; }
+  function kd(t) { return ['ko ko4c', t]; }
+  function A(edge, cq) { return function (items) { return lay(edge, cq, items); }; }
+  var L = A(1575, 16.5);      // PDF 118 (27쪽)
+  var R = A(1530, 16.4);      // PDF 117 (26쪽)
+  window.PABO_PAGES.push({
+    no: 26,
+    pdf: 118,
+    mark: '張',
+    folio: '十六',
+    cells: [
+      /* 子弼濟 (允七) */
+      { h: 'R', r: 2, ns: 2.1, nn: 0.3, c: L([[950, ['name', '子弼濟']], [null, k('필제')], [870, m('字允七')], [810, e('純祖癸巳二')], [745, m('月　　日')],
+                              [700, m('生丙申十')], [655, m('一月二十')], [608, m('七日卒□')], [560, m('墓城隍洞')], [505, m('乾坐')],
+                              [450, e('配坡平尹氏')], [395, m('丙申二月')], [340, m('十日生')]]) },
+      /* 女郭相烈·女林源壽(앞 쪽에서 이어지는 金海人) · 系子東顯 (孟八) */
+      { h: 'R', r: 3, ns: 1.55, nn: -1.2, c: L([[1555, m('金海人')], [1405, son('女林源壽')], [null, kd('임원수')], [1325, m('平澤人')],
+                              [1180, son('女郭相烈')], [null, kd('곽상렬')], [1095, m('玄風人')],
+                              [950, ['name', '{系}子東顯', '見上']], [null, k('동현')], [870, m('字孟八')], [810, m('乙丑六月')], [748, m('二十三日')],
+                              [700, m('生己卯二')], [655, m('月十日卒')], [608, m('墓後洞後')], [560, m('龍卯坐')],
+                              [500, e('配金海金氏')], [445, m('辛酉正月')], [397, m('三十日生')], [170, m('父德鉉')]]) },
+      /* 子鳳烈 (敬彦) · 系配(다음 쪽으로 이어짐) */
+      { h: 'R', r: 4, ns: 1.9, nn: 0.3, c: L([[950, ['name', '子鳳烈']], [null, k('봉렬')], [870, m('字敬彦')], [810, m('癸未十一')], [748, m('月五日生')],
+                              [500, e('配旌善全氏')], [445, m('癸未五月')], [390, m('二十三日')], [335, m('生')], [250, ['note tn xp', '', '系配']]]) }
+    ]
+  });
+  window.PABO_PAGES.push({
+    no: 27,
+    pdf: 117,
+    cells: [
+      /* 앞 쪽 子東洛에서 이어짐 · 女嚴和永 · 女李敏用 · 女咸萬榮 · 女金斗鉉 */
+      { h: 'R', r: 3, ns: 1.0, nn: -0.9, c: R([[1505, d('十八日卒')], [1445, d('墓城隍洞')], [1390, d('考墓東邊')], [1330, d('乾坐')], [1272, ['note t12 upc', '配漢陽趙氏']],
+                              [1210, d('丁卯二月')], [1157, d('十四日生')],
+                              [825, son('女嚴和永')], [null, kd('엄화영')], [760, d('寧越人')], [620, son('女李敏用')], [null, kd('이민용')], [540, d('慶州人')],
+                              [380, son('女咸萬榮')], [null, kd('함만영')], [300, d('江陵人')], [155, son('女金斗鉉')], [null, kd('김두현')]]) }
+    ]
+  });
+})();
