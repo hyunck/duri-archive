@@ -1040,3 +1040,62 @@ window.PABO_PAGES.push({
     ]
   });
 })();
+
+/* ── 38쪽 · 39쪽 (PDF 135~137: 왼편 39쪽 / 오른편 38쪽, 원본에 천자문·장차 표기 없음) ───── */
+(function () {
+  function W(k) { return /\bname2\b/.test(k) ? 6.4 : /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : 2.5; }
+  function lay(edge, cq, items) {
+    var cur = edge, out = [];
+    items.forEach(function (it) {
+      var col = it[1], w = W(col[0]);
+      if (it[0] !== null) {
+        var g = (cur - (it[0] + w * cq / 2)) / cq;
+        if (g > 0.05) out.push(['gap', Math.round(g * 100) / 100]);
+        cur -= Math.max(g, 0) * cq;
+      }
+      out.push(col);
+      cur -= w * cq;
+    });
+    return out;
+  }
+  function m(t) { return ['note tn', t]; }
+  function e(t) { return ['note tn upc', t]; }
+  function k(t) { return ['ko ko2', t]; }
+  function N(t) { return ['name', t]; }
+  function D(t) { return ['name2', t]; }
+  function h(t) { return ['ko ko4c', t]; }
+  function A(edge, cq) { return function (items) { return lay(edge, cq, items); }; }
+  var L = A(1600, 16.5);      // PDF 137 (39쪽)
+  var R = A(1580, 17.8);      // PDF 136 (38쪽)
+  window.PABO_PAGES.push({
+    no: 38,
+    pdf: 137,
+    cells: [
+      /* 喆喜 */
+      { h: 'R', r: 0, nn: 0.3, c: L([[435, N('喆喜')], [null, ['ko ko2 kup', '철희']]]) },
+      /* 子商河 (甫謙) */
+      { h: 'R', r: 1, ns: 1.5, nn: -0.75, c: L([[435, N('子商河')], [null, k('상하')], [380, m('字甫謙')], [322, e('純祖戊辰八')], [265, m('月九日生')], [205, m('辛卯五月')]]) },
+      /* 系子泰濟 (玉汝) */
+      { h: 'R', r: 2, ns: 1.5, c: L([[440, N('{系子}泰濟')], [null, k('태제')], [382, m('字玉汝')], [325, e('哲宗壬子六')], [270, m('月二日生')], [218, m('二月二')]]) },
+      /* 配三陟沈氏 · 女 · 子東憲 (德三) — 끝 줄은 덧댄 종이 위 */
+      { h: 'R', r: 3, cls: 'slip38', ns: 1.5, nn: -0.75, c: L([[1420, e('配三陟沈氏')], [1370, m('庚寅二月')], [1320, m('十一日生')], [1192, m('父鎭河')],
+                              [1090, D('女李庸雨')], [null, h('이용우')], [1040, m('慶州人')], [920, D('女咸炳三')], [null, h('함병삼')], [872, m('江陵人')],
+                              [750, D('女尹敬重')], [null, h('윤경중')], [700, m('坡平人')], [605, D('女')],
+                              [440, N('子東憲')], [null, k('동헌')], [385, m('字德三')], [325, m('庚午六月')], [272, m('十日生')], [212, m('十月廿八日')]]) },
+      /* 子海烈 */
+      { h: 'R', r: 4, ns: 1.85, nn: -0.6, c: L([[435, N('子海烈')], [null, k('해열')], [322, m('己丑七月')], [268, m('十四日生')]]) }
+    ]
+  });
+  window.PABO_PAGES.push({
+    no: 39,
+    pdf: 136,
+    cells: [
+      /* 子東秀 (仲甫) · 子東協 (季甫) */
+      { h: 'R', r: 3, ns: 1.5, nn: -0.75, c: R([[1068, N('子東秀')], [null, k('동수')], [1018, m('字仲甫')], [965, m('己卯閏三')], [915, m('月二十五')], [868, m('日生')],
+                              [600, e('配晉州姜氏')], [540, m('戊寅十月')], [490, m('四日生')], [325, m('父碩基')],
+                              [245, N('子東協')], [null, k('동협')], [190, m('字季甫')], [146, m('甲申三月')], [110, m('一日生')]]) },
+      /* 子和烈 (國寶) */
+      { h: 'R', r: 4, ns: 1.85, nn: 0.3, c: R([[1505, N('子和烈')], [null, k('화열')], [1448, m('字國寶')], [1388, m('甲午八月')], [1335, m('十八日生')]]) }
+    ]
+  });
+})();
