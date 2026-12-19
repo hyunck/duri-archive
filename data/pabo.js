@@ -641,3 +641,56 @@ window.PABO_PAGES.push({
     ]
   });
 })();
+
+/* ── 24쪽 · 25쪽 (PDF 113~115: 왼편 25쪽 列·十五 / 오른편 24쪽) ───────────────────────── */
+(function () {
+  function W(k) { return /\bname\b/.test(k) ? 7 : /\bko\b/.test(k) ? 0 : /\bt12\b/.test(k) ? 3.5 : 3.2; }
+  function lay(edge, cq, items) {
+    var cur = edge, out = [];
+    items.forEach(function (it) {
+      var col = it[1], w = W(col[0]);
+      if (it[0] !== null) {
+        var g = (cur - (it[0] + w * cq / 2)) / cq;
+        if (g > 0.05) out.push(['gap', Math.round(g * 100) / 100]);
+        cur -= Math.max(g, 0) * cq;
+      }
+      out.push(col);
+      cur -= w * cq;
+    });
+    return out;
+  }
+  function m(t) { return ['note t12', t]; }
+  function e(t) { return ['note t12 upc', t]; }
+  function k(t) { return ['ko ko2', t]; }
+  function A(edge, cq) { return function (items) { return lay(edge, cq, items); }; }
+  var L2 = A(1568, 16.4), L3 = A(1580, 16.4);                         // PDF 115 (25쪽): 줄별 오른쪽 가장자리
+  var R2 = A(1510, 16.7), R3 = A(1525, 16.7), R4 = A(1545, 16.7);     // PDF 114 (24쪽)
+  window.PABO_PAGES.push({
+    no: 24,
+    pdf: 115,
+    mark: '列',
+    folio: '十五',
+    cells: [
+      /* 子東顯(出后) · 子東洛 (龜瑞) */
+      { h: 'R', r: 3, ns: 1.1, nn: -0.9, c: L2([[640, ['name sm0', '子東顯', '見下']], [null, k('동현')], [588, m('出后')],
+                              [430, ['name', '子東洛']], [null, k('동락')], [358, m('字龜瑞')], [295, m('庚午十月')], [240, m('四日生丁')], [185, m('酉八月二')]]) },
+      /* 子昌烈(앞 쪽에서 이어짐) · 子武烈 (仁彦) */
+      { h: 'R', r: 4, ns: 1.5, nn: 0.5, c: L3([[1553, m('字良彦')], [1500, m('壬辰六月')], [1440, m('十五日生')],
+                              [420, ['name', '子武烈']], [null, k('무열')], [355, m('字仁彦')], [292, m('戊子九月')], [232, m('六日生')]]) }
+    ]
+  });
+  window.PABO_PAGES.push({
+    no: 25,
+    pdf: 114,
+    cells: [
+      /* 配金海金氏(앞 쪽에서 이어짐) */
+      { h: 'R', r: 2, ns: 1.65, c: R2([[1485, m('丙戌七月')], [1423, m('二十四日')], [1368, m('生丙戌五')], [1308, m('月十一日')],
+                              [1253, m('卒□墓長')], [1195, m('斗洞艮坐')], [1075, m('父憲鎭')]]) },
+      { h: 'R', r: 3, ns: 2.26, c: R3([[1260, m('父明淳')]]) },
+      /* 子相烈 (明彦) · 子昌烈 */
+      { h: 'R', r: 4, ns: 1.4, nn: 0.5, c: R4([[1273, m('父泰斗')], [1137, ['name', '子相烈']], [null, k('상렬')], [1055, m('字明彦')], [995, m('庚辰二月')], [943, m('二十日生')],
+                              [670, e('配平海孫氏')], [612, m('辛巳八月')], [557, m('二十五日')], [495, m('生')], [243, m('父致敬')],
+                              [125, ['name', '子昌烈']], [null, k('창렬')]]) }
+    ]
+  });
+})();
