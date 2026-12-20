@@ -1094,7 +1094,13 @@
     return end <= doc.total_pages ? [start, end] : [start];
   }
 
+  // 원문 대조 보기는 낱장 전체 1장, 이미지 보기는 부분 확대까지 3장
+  function totalPagesForMode() {
+    return viewMode === 'image' ? doc.total_pages : 1;
+  }
+
   function renderPage(num) {
+    if (num > totalPagesForMode()) num = 1;
     // 양면 모드에서는 짝수 시작 페이지로 정규화
     if (viewSpread && viewMode === 'image' && num !== 1) {
       num = num % 2 === 0 ? num : num - 1;
@@ -1105,9 +1111,9 @@
     // 페이지 카운터
     document.getElementById('page-current').textContent =
       spreadNums.length > 1 ? `${spreadNums[0]}–${spreadNums[1]}` : num;
-    document.getElementById('page-total').textContent = doc.total_pages;
+    document.getElementById('page-total').textContent = totalPagesForMode();
     document.getElementById('btn-prev').disabled = num <= 1;
-    document.getElementById('btn-next').disabled = spreadNums[spreadNums.length - 1] >= doc.total_pages;
+    document.getElementById('btn-next').disabled = spreadNums[spreadNums.length - 1] >= totalPagesForMode();
 
     // 사이드바 하이라이트
     document.querySelectorAll('.sidebar-item').forEach(el => {
@@ -1396,7 +1402,7 @@
     } else {
       target = currentPage + delta;
     }
-    if (target < 1 || target > doc.total_pages) return;
+    if (target < 1 || target > totalPagesForMode()) return;
     zoomLevel = viewSpread ? mobileSpreadZoom() : 1; applyZoom();
     renderPage(target);
     document.getElementById('panel-left-body').scrollTop = 0;
@@ -1444,7 +1450,8 @@
     // 이 문서는 단면 보기만 지원, 텍스트 크기는 대조 보기에서만 표시
     document.getElementById('spread-toggles').style.display    = 'none';
     document.getElementById('text-size-controls').style.display = mode === 'compare' ? '' : 'none';
-    renderPage(currentPage); // 양면은 원문 이미지에서만
+    buildSidebarList();
+    renderPage(currentPage);
   }
 
   function showCompareOrImage() {
@@ -1737,7 +1744,7 @@
     const list = document.getElementById('sidebar-list');
     list.innerHTML = '';
 
-    for (let i = 1; i <= doc.total_pages; i++) {
+    for (let i = 1; i <= totalPagesForMode(); i++) {
       const page = getPageData(i);
       const item = document.createElement('div');
       item.className = 'sidebar-item' + (i === currentPage ? ' active' : '');
