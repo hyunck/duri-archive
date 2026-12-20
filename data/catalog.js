@@ -1186,6 +1186,18 @@
     classification: "集部 別集類"
   },
   {
+    id: "sagye-jeonseo-sok-4", // 인쇄본
+    title_hanja: "沙溪先生全書續 卷之四",
+    title_korean: "사계선생전서속 권4",
+    author: "김장생 (金長生)",
+    year: "1923",
+    year_display: "1923년 판권지 (대정 12년)",
+    category: "문집·기문",
+    digitized: true,
+    detail_url: "detail-사계선생전서속권4.html",
+    classification: "集部 別集類"
+  },
+  {
     id: "sagye-jeonseo", // 인쇄본
     title_hanja: "沙溪全書",
     title_korean: "사계전서",
