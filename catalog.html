@@ -624,6 +624,7 @@
     const list = document.getElementById('doc-list');
     list.innerHTML = '';
     if (docs.length === 0) {
+      saveListState();
       list.innerHTML = `<div class="empty-state">
         <div class="empty-state-icon">🔍</div>
         <p>검색 결과가 없습니다.</p>
@@ -634,6 +635,7 @@
     const totalDocs = docs.length;
     const totalPages = Math.ceil(totalDocs / PAGE_SIZE);
     if (listPage > totalPages) listPage = 1;
+    saveListState();
     const pageDocs = docs.slice((listPage - 1) * PAGE_SIZE, listPage * PAGE_SIZE);
 
     document.getElementById('result-count').textContent = `${totalDocs}건의 문서`;
@@ -750,7 +752,24 @@
     document.querySelector('.filter-sidebar').classList.toggle('open');
   }
 
+  // 새로고침해도 고른 분류·검색·정렬·쪽을 그대로 둔다 (history.state에 기록)
+  function saveListState() {
+    try {
+      history.replaceState({ activeCategory, digitizedOnly, searchQuery, sortOrder, listPage }, '');
+    } catch (e) {}
+  }
+  function restoreListState() {
+    const s = history.state;
+    if (!s || !s.activeCategory) return;
+    ({ activeCategory, digitizedOnly, searchQuery, sortOrder, listPage } = s);
+    document.querySelectorAll('.filter-item').forEach(i => i.classList.toggle('active', i.dataset.cat === activeCategory));
+    document.getElementById('digitized-only-check').checked = digitizedOnly;
+    document.getElementById('sort-select').value = sortOrder;
+    document.getElementById('search-input').value = searchQuery;
+  }
+
   updateCounts();
+  restoreListState();
   renderList();
 </script>
 </body>
