@@ -161,6 +161,19 @@
     classification: "史部 傳記類"
   },
   {
+    id: "eulmi-soji", // 낱장 1장 (전체 1면 + 부분 확대 2면)
+    title_hanja: "乙未年 五月 所志",
+    title_korean: "을미년 5월 소지",
+    author: "미상",
+    year: "",
+    year_display: "을미년(乙未年) 5월",
+    category: "호적·관문서",
+    digitized: true,
+    detail_url: "detail-을미년5월소지.html",
+    total_pages: 3,
+    classification: "史部 政書類"
+  },
+  {
     id: "cheolho-taegil",
     call_number: "KJ-CHT-001",
     title_hanja: "葬事擇日記",
