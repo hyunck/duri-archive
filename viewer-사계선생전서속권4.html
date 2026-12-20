@@ -1775,7 +1775,7 @@
 <!-- 낱장·직인·뒷장: 버튼을 누르면 단면으로 띄운다 -->
 <style>
   /* 좁은 PC 화면에서 긴 제목이 쪽 이동 버튼과 겹치지 않게 */
-  @media (min-width: 769px) and (max-width: 1300px) { .doc-title-kr { display: none; } .doc-title-bar { overflow: hidden; white-space: nowrap; } }
+  @media (min-width: 769px) and (max-width: 1300px) { .viewer-topbar { flex-wrap: wrap; row-gap: 8px; } .doc-title-bar { flex: 1 0 auto; white-space: nowrap; } }
   .extra-overlay { position: fixed; inset: 0; z-index: 2000; display: none; overflow: auto; background: rgba(10,8,6,.88); }
   .extra-overlay.open { display: flex; }
   .extra-overlay img { margin: auto; max-width: 94vw; max-height: 90vh; cursor: zoom-in; }
