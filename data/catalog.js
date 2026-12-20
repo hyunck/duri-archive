@@ -148,6 +148,19 @@
     classification: "集部 序跋類"
   },
   {
+    id: "imsin-diary", // 필사본 3면
+    title_hanja: "壬申年 臘月 日記",
+    title_korean: "임신년 섣달 일기",
+    author: "김규하 (金圭夏)",
+    year: "1932",
+    year_display: "1932년 음력 12월",
+    category: "종중 기록",
+    digitized: true,
+    detail_url: "detail-임신년섣달일기.html",
+    total_pages: 3,
+    classification: "史部 傳記類"
+  },
+  {
     id: "cheolho-taegil",
     call_number: "KJ-CHT-001",
     title_hanja: "葬事擇日記",
