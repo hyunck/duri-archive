@@ -196,7 +196,9 @@
     year: "",
     year_display: "1926년~1955년",
     category: "종중 기록",
-    digitized: false,
+    digitized: true,
+    detail_url: "detail-화수회2.html",
+    total_pages: 104,
     classification: "史部 雜史類"
   },
   {
