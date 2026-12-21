@@ -559,7 +559,7 @@
     detail_url: "detail-경의문대(김규하).html",
     total_pages: 64,
     note: "幼學 金圭夏 年二十 本慶州 居襄陽 기재. 붉은 글씨 次上 표기. 시권(試券) — 과거 시험지.",
-    classification: "史部 政書類"
+    classification: "經部 總經類"
   },
   {
     id: "jeonryeong-1906",
@@ -587,7 +587,7 @@
     category: "시권",
     digitized: false,
     note: "이름·붉은 글씨 없음. 과거 시험지 또는 모범 답안 추정.",
-    classification: "史部 政書類"
+    classification: "經部 總經類"
   },
 
   // ── 족보 ────────────────────────────────────────────────

@@ -7,7 +7,7 @@ const DOC_GYEONGUI = {
   category: "시권",
   volume: "1冊",
   size: "-",
-  classification: "史部 政書類",
+  classification: "經部 總經類",
   seal: "",
   digitized: true,
   total_pages: 64,
