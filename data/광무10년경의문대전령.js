@@ -5,7 +5,7 @@ const DOC_GYEONGUI_JEONRYEONG = {
   title_korean: "광무 10년 경의문대 전령",
   author: "관(官)",
   year_display: "광무 10년(1906)",
-  category: "호적·관문서",
+  category: "관부문서",
   volume: "1張",
   size: "-",
   classification: "史部 政書類",

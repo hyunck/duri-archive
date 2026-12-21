@@ -5,7 +5,7 @@ const DOC_HYEONNAM = {
   title_korean: "강원도 양양군 현남면 호적",
   author: "김탁영(金鐸永) 외 5인",
   year_display: "1897년~1906년",
-  category: "호적·관문서",
+  category: "호구문서",
   volume: "15張",
   size: "-",
   classification: "史部 政書類",

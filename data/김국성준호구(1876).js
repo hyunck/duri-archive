@@ -5,7 +5,7 @@ const DOC_GUKSEONG_1876 = {
   title_korean: "김국성준호구",
   author: "김국성 (金國聲)",
   year_display: "光緖2年(1876)",
-  category: "호적·관문서",
+  category: "호구문서",
   volume: "1張",
   size: "-",
   classification: "史部 政書類",

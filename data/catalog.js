@@ -167,7 +167,7 @@
     author: "김주형(金胄衡) 추정",
     year: "1835",
     year_display: "1835년 추정",
-    category: "호적·관문서",
+    category: "관부문서",
     digitized: true,
     detail_url: "detail-을미년5월광진최사순채무건소지.html",
     total_pages: 3,
@@ -228,7 +228,7 @@
     classification: "史部 雜史類"
   },
 
-  // ── 호적·관문서 ──────────────────────────────────────────
+  // ── 호구문서·관부문서·시권 ──────────────────────────────────────────
   {
     id: "junjuhoju-1828",
     title_hanja: "金胄衡準戶口, 1828",
@@ -236,7 +236,7 @@
     author: "김주형 (金胄衡)",
     year: "1828",
     year_display: "도광 8년(1828)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김주형준호구(1828).html",
     classification: "史部 政書類"
@@ -248,7 +248,7 @@
     author: "김주형 (金胄衡)",
     year: "1831",
     year_display: "도광 11년(1831)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김주형준호구(1831).html",
     classification: "史部 政書類"
@@ -260,7 +260,7 @@
     author: "김주형 (金胄衡)",
     year: "1834",
     year_display: "도광 14년(1834)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김주형준호구(1834).html",
     classification: "史部 政書類"
@@ -272,7 +272,7 @@
     author: "김주형 (金胄衡)",
     year: "1843",
     year_display: "도광 23년(1843)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김주형준호구(1843).html",
     classification: "史部 政書類"
@@ -284,7 +284,7 @@
     author: "김주형 (金胄衡)",
     year: "1849",
     year_display: "도광 29년(1849)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김주형준호구(1849).html",
     classification: "史部 政書類"
@@ -296,7 +296,7 @@
     author: "김주형 (金胄衡)",
     year: "1855",
     year_display: "함풍 5년(1855)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김주형준호구(1855).html",
     classification: "史部 政書類"
@@ -308,7 +308,7 @@
     author: "김주형 (金胄衡)",
     year: "1855",
     year_display: "함풍 5년(1855)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김주형호구단자(1855).html",
     classification: "史部 政書類"
@@ -320,7 +320,7 @@
     author: "김주형 (金胄衡)",
     year: "1858",
     year_display: "함풍 8년(1858)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김주형준호구(1858).html",
     classification: "史部 政書類"
@@ -332,7 +332,7 @@
     author: "김치성 (金致聲)",
     year: "1882",
     year_display: "광서 8년(1882)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김치성준호구(1882).html",
     classification: "史部 政書類"
@@ -345,7 +345,7 @@
     author: "김주형 (金胄衡)",
     year: "1861",
     year_display: "함풍 11년(1861)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김주형준호구1(1861).html",
     classification: "史部 政書類"
@@ -358,7 +358,7 @@
     author: "김주형 (金胄衡)",
     year: "1861",
     year_display: "함풍 11년(1861)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김주형준호구2(1861).html",
     classification: "史部 政書類"
@@ -370,7 +370,7 @@
     author: "김탁영 (金鐸永)",
     year: "1870",
     year_display: "동치 9년(1870)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김탁영준호구(1870).html",
     classification: "史部 政書類"
@@ -382,7 +382,7 @@
     author: "김탁영 (金鐸永)",
     year: "1873",
     year_display: "동치 12년(1873)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김탁영준호구(1873).html",
     classification: "史部 政書類"
@@ -394,7 +394,7 @@
     author: "김국성 (金國聲)",
     year: "1876",
     year_display: "광서 2년(1876)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김국성준호구(1876).html",
     classification: "史部 政書類"
@@ -406,7 +406,7 @@
     author: "김탁영 (金鐸永)",
     year: "1876",
     year_display: "광서 2년(1876)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김탁영준호구(1876).html",
     classification: "史部 政書類"
@@ -418,7 +418,7 @@
     author: "김탁영 (金鐸永)",
     year: "1879",
     year_display: "광서 5년(1879)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김탁영준호구(1879).html",
     classification: "史部 政書類"
@@ -430,7 +430,7 @@
     author: "김탁영 (金鐸永)",
     year: "1882",
     year_display: "광서 8년(1882)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김탁영준호구(1882).html",
     classification: "史部 政書類"
@@ -442,7 +442,7 @@
     author: "김탁영 (金鐸永)",
     year: "1885",
     year_display: "광서 11년(1885)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김탁영준호구(1885).html",
     classification: "史部 政書類"
@@ -454,7 +454,7 @@
     author: "김탁영 (金鐸永)",
     year: "1888",
     year_display: "광서 14년(1888)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김탁영준호구(1888).html",
     classification: "史部 政書類"
@@ -466,7 +466,7 @@
     author: "김탁영 (金鐸永)",
     year: "1891",
     year_display: "광서 17년(1891)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김탁영준호구(1891).html",
     classification: "史部 政書類"
@@ -478,7 +478,7 @@
     author: "김탁영 (金鐸永)",
     year: "1894",
     year_display: "광서 20년(1894)",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-김탁영준호구(1894).html",
     classification: "史部 政書類"
@@ -491,7 +491,7 @@
     author: "김탁영(金鐸永) 외 5인",
     year: "1897",
     year_display: "1897년~1906년",
-    category: "호적·관문서",
+    category: "호구문서",
     digitized: true,
     detail_url: "detail-강원도양양군현남면호적.html",
     total_pages: 15,
@@ -506,7 +506,7 @@
     author: "미상",
     year: "1903",
     year_display: "광무 7년(1903)",
-    category: "호적·관문서",
+    category: "관부문서",
     digitized: false,
     // 15張
     classification: "史部 政書類"
@@ -518,9 +518,9 @@
     author: "미상",
     year: "",
     year_display: "조선 후기",
-    category: "호적·관문서",
+    category: "시권",
     digitized: false,
-    classification: "史部 政書類"
+    classification: "集部"
   },
 
   {
@@ -530,10 +530,10 @@
     author: "미상",
     year: "",
     year_display: "미상",
-    category: "호적·관문서",
+    category: "시권",
     digitized: true,
     detail_url: "detail-벽사문유천하일가기상부.html",
-    classification: "史部 政書類"
+    classification: "集部"
   },
     {
     id: "jise-myeonggi", // 필사본
@@ -554,7 +554,7 @@
     author: "김규하 (金圭夏)",
     year: "1900",
     year_display: "광무 4년(1900)",
-    category: "호적·관문서",
+    category: "시권",
     digitized: true,
     detail_url: "detail-경의문대(김규하).html",
     total_pages: 64,
@@ -569,7 +569,7 @@
     author: "관(官)",
     year: "1906",
     year_display: "광무 10년(1906)",
-    category: "호적·관문서",
+    category: "관부문서",
     digitized: true,
     detail_url: "detail-광무10년경의문대전령.html",
     total_pages: 1,
@@ -584,7 +584,7 @@
     author: "미상",
     year: "",
     year_display: "조선 말기",
-    category: "호적·관문서",
+    category: "시권",
     digitized: false,
     note: "이름·붉은 글씨 없음. 과거 시험지 또는 모범 답안 추정.",
     classification: "史部 政書類"

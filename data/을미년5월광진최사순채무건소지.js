@@ -9,7 +9,7 @@ const DOC_EULMI_SOJI = {
   title_korean: "을미년 5월 광진 최사순 채무건 소지",
   author: "김주형(金胄衡) 추정",
   year_display: "1835년 추정",
-  category: "호적·관문서",
+  category: "관부문서",
   classification: "史部 政書類",
   digitized: true,
   total_pages: 3,

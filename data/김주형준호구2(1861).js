@@ -5,7 +5,7 @@ const DOC_JUNJUHOJU_1861_2 = {
   title_korean: "김주형준호구",
   author: "김주형 (金胄衡)",
   year_display: "함풍 11년(1861)",
-  category: "호적·관문서",
+  category: "호구문서",
   volume: "1張",
   size: "-",
   classification: "史部 政書類",

@@ -5,7 +5,7 @@ const DOC_JUNJUHOJU_1882 = {
   title_korean: "김치성준호구",
   author: "김치성 (金致聲)",
   year_display: "광서 8년(1882)",
-  category: "호적·관문서",
+  category: "호구문서",
   volume: "1張",
   size: "-",
   classification: "史部 政書類",

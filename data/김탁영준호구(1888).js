@@ -5,7 +5,7 @@ const DOC_TAKYEONG_1888 = {
   title_korean: "김탁영준호구",
   author: "김탁영 (金鐸永)",
   year_display: "光緖14年(1888)",
-  category: "호적·관문서",
+  category: "호구문서",
   volume: "1張",
   size: "-",
   classification: "史部 政書類",

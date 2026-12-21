@@ -4,7 +4,7 @@ const DOC_GYEONGUI = {
   title_korean: "경의문대",
   author: "김규하 (金圭夏)",
   year_display: "광무 4년(1900)",
-  category: "호적·관문서",
+  category: "시권",
   volume: "1冊",
   size: "-",
   classification: "史部 政書類",
