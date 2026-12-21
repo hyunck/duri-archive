@@ -3,7 +3,7 @@
    korean_translation 국역. 위와 같음
    annotations       주석. 본문에 [[001]] 을 넣고 [{id: "001", text: "설명"}] 추가
    title             목록에 보이는 제목 (예: "5페이지 : 결산")
-   attached          2쪽의 낱장(2-1~2-7), 3쪽의 제문(3-1~3-5)처럼 그 쪽 뒤에 끼워 넣는 쪽.
+   attached          4쪽의 낱장(4-1~4-7), 5쪽의 제문(5-1~5-5)처럼 그 쪽 뒤에 끼워 넣는 쪽.
                      뷰어의 "낱장 보기"·"제문 보기" 버튼을 켜면 본래 쪽 사이에 이어서 나온다. */
 const DOC_HWASU2 = (function () {
   const DIR = 'images/화수회 2/';
@@ -36,66 +36,7 @@ const DOC_HWASU2 = (function () {
         image: DIR + 'page_002.png',
         hanja_text: ``,
         korean_translation: ``,
-        annotations: [],
-        attached_label: "낱장 보기",
-        attached: [
-        {
-          id: "2-1",
-          title: "2-1 : 낱장",
-          image: DIR + 'page_002-1.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        },
-        {
-          id: "2-2",
-          title: "2-2 : 낱장",
-          image: DIR + 'page_002-2.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        },
-        {
-          id: "2-3",
-          title: "2-3 : 낱장",
-          image: DIR + 'page_002-3.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        },
-        {
-          id: "2-4",
-          title: "2-4 : 낱장",
-          image: DIR + 'page_002-4.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        },
-        {
-          id: "2-5",
-          title: "2-5 : 낱장",
-          image: DIR + 'page_002-5.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        },
-        {
-          id: "2-6",
-          title: "2-6 : 낱장",
-          image: DIR + 'page_002-6.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        },
-        {
-          id: "2-7",
-          title: "2-7 : 낱장",
-          image: DIR + 'page_002-7.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        }
-        ]
+        annotations: []
       },
       {
         page_num: 3,
@@ -104,50 +45,7 @@ const DOC_HWASU2 = (function () {
         image: DIR + 'page_003.png',
         hanja_text: ``,
         korean_translation: ``,
-        annotations: [],
-        attached_label: "제문 보기",
-        attached: [
-        {
-          id: "3-1",
-          title: "3-1 : 제문",
-          image: DIR + 'page_003-1.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        },
-        {
-          id: "3-2",
-          title: "3-2 : 제문",
-          image: DIR + 'page_003-2.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        },
-        {
-          id: "3-3",
-          title: "3-3 : 제문",
-          image: DIR + 'page_003-3.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        },
-        {
-          id: "3-4",
-          title: "3-4 : 제문",
-          image: DIR + 'page_003-4.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        },
-        {
-          id: "3-5",
-          title: "3-5 : 제문",
-          image: DIR + 'page_003-5.png',
-          hanja_text: ``,
-          korean_translation: ``,
-          annotations: []
-        }
-        ]
+        annotations: []
       },
       {
         page_num: 4,
@@ -156,7 +54,66 @@ const DOC_HWASU2 = (function () {
         image: DIR + 'page_004.png',
         hanja_text: ``,
         korean_translation: ``,
-        annotations: []
+        annotations: [],
+        attached_label: "낱장 보기",
+        attached: [
+        {
+          id: "4-1",
+          title: "4-1 : 낱장",
+          image: DIR + 'page_004-1.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        },
+        {
+          id: "4-2",
+          title: "4-2 : 낱장",
+          image: DIR + 'page_004-2.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        },
+        {
+          id: "4-3",
+          title: "4-3 : 낱장",
+          image: DIR + 'page_004-3.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        },
+        {
+          id: "4-4",
+          title: "4-4 : 낱장",
+          image: DIR + 'page_004-4.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        },
+        {
+          id: "4-5",
+          title: "4-5 : 낱장",
+          image: DIR + 'page_004-5.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        },
+        {
+          id: "4-6",
+          title: "4-6 : 낱장",
+          image: DIR + 'page_004-6.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        },
+        {
+          id: "4-7",
+          title: "4-7 : 낱장",
+          image: DIR + 'page_004-7.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        }
+        ]
       },
       {
         page_num: 5,
@@ -165,7 +122,50 @@ const DOC_HWASU2 = (function () {
         image: DIR + 'page_005.png',
         hanja_text: ``,
         korean_translation: ``,
-        annotations: []
+        annotations: [],
+        attached_label: "제문 보기",
+        attached: [
+        {
+          id: "5-1",
+          title: "5-1 : 제문",
+          image: DIR + 'page_005-1.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        },
+        {
+          id: "5-2",
+          title: "5-2 : 제문",
+          image: DIR + 'page_005-2.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        },
+        {
+          id: "5-3",
+          title: "5-3 : 제문",
+          image: DIR + 'page_005-3.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        },
+        {
+          id: "5-4",
+          title: "5-4 : 제문",
+          image: DIR + 'page_005-4.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        },
+        {
+          id: "5-5",
+          title: "5-5 : 제문",
+          image: DIR + 'page_005-5.png',
+          hanja_text: ``,
+          korean_translation: ``,
+          annotations: []
+        }
+        ]
       },
       {
         page_num: 6,
