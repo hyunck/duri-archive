@@ -501,7 +501,7 @@
   },
   {
     id: "jeondap-1903", // 미상
-    title_hanja: "田畓關係",
+    title_hanja: "大韓帝國 田畓官契",
     title_korean: "대한제국 전답관계",
     author: "미상",
     year: "1903",
@@ -542,7 +542,7 @@
     author: "미상",
     year: "",
     year_display: "근대기",
-    category: "종중 기록",
+    category: "관부문서",
     digitized: true,
     detail_url: "detail-지세명기장두리.html",
     classification: "史部 政書類"

@@ -5,7 +5,7 @@ const DOC_JISE = {
   title_korean: "지세명기장 두리",
   author: "미상",
   year_display: "근대기",
-  category: "종중 기록",
+  category: "관부문서",
   volume: "1冊",
   size: "-",
   classification: "史部 政書類",
