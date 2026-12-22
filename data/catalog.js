@@ -1642,6 +1642,19 @@
 
   // ── 기타 ─────────────────────────────────────────────────
   {
+    id: "kimjepil-seogan",
+    title_hanja: "金濟弼 書簡, 1924",
+    title_korean: "김제필 서간",
+    author: "김제필 (金濟弼)",
+    year: "1924",
+    year_display: "1924년",
+    category: "기타",
+    digitized: true,
+    detail_url: "detail-김제필서간.html",
+    total_pages: 3,
+    classification: "集部 尺牘類"
+  },
+  {
     id: "yeokdunto-1924",
     call_number: "KJ-YDT-001",
     title_hanja: "驛屯土轉賣契約書",
