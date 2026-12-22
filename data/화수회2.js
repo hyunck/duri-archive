@@ -1,4 +1,4 @@
-/* 화수회 (1926년~1955년) — 쪽마다 직접 채워 넣는 파일
+/* 화수회 — 쪽마다 직접 채워 넣는 파일
    hanja_text        원문. 백틱(`) 사이에 줄바꿈 그대로 입력
    korean_translation 국역. 위와 같음
    annotations       주석. 본문에 [[001]] 을 넣고 [{id: "001", text: "설명"}] 추가
@@ -11,7 +11,7 @@ const DOC_HWASU2 = (function () {
   return {
     id: "hwasu2",
     title_hanja: "花樹會",
-    title_korean: "화수회 (1926년~1955년)",
+    title_korean: "화수회",
     author: "종중 (宗中)",
     year_display: "1926년~1955년",
     category: "종중 기록",
