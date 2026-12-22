@@ -202,6 +202,19 @@
     classification: "史部 雜史類"
   },
   {
+    id: "japchocheak", // 미상
+    title_hanja: "雜抄冊",
+    title_korean: "잡초책",
+    author: "미상",
+    year: "",
+    year_display: "미상",
+    category: "문집·기문",
+    digitized: true,
+    detail_url: "detail-잡초책.html",
+    total_pages: 70,
+    classification: "子部 雜家類"
+  },
+  {
     id: "myeonokdaek-chibu", // 미상
     title_hanja: "綿玉宅置付",
     title_korean: "면옥댁치부",
