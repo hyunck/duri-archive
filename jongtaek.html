@@ -409,6 +409,23 @@
       color: var(--gold-400);
     }
 
+    .source-fold-btn {
+      font-size: 14px;
+      color: var(--gold-600);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .source-fold-btn:hover {
+      color: var(--gold-400);
+    }
+
     .source-block.source-block-reverse {
       flex-direction: row-reverse;
     }
@@ -963,8 +980,9 @@
                     <br>하물며 내가 이 경진(辰)의 해를 맞아　‖　이 으뜸가는 집(甲第)을 세우니
                     <br>좋은 나무가 서고 무성한 대는 이슬 맺힌 동산을 이루며　‖　기이한 바위가 드러나고 단 샘이 솟는 그윽한 터입니다.
                     <br>굽이지고 겹친 자리에 지은 처마와 행랑은 꾸미지 않아도 절로 아름답고,　‖　기이한 형상은 조물주가 반드시 까닭이 있어 마련한 것입니다.
-                    <br>흙 바르고 지붕 잇는 일에 힘쓰지 않으면 후손의 영원한 터전을 잇지 못할 것이요,　‖　뒤이어 수리하는 공을 기다리면 이 집이 썩지 않기를 바랄 수 있습니다.
-                    <br>이제 수백 년이 참으로 멀리 지나　‖　한두 칸이 무너진 곳이 없지 않습니다.
+                    <br>흙 바르고 지붕 잇는 일에 힘쓰지 않으면 후손의 영원한 터전을 잇지 못할 것이요,　‖　뒤이어 수리하는 공을 기다리면 이 집이 썩지 않기를 바랄 수 있습니다.</p>
+                  <div class="source-fold" data-fold-body="kr" style="display:none;">
+                  <p>이제 수백 년이 참으로 멀리 지나　‖　한두 칸이 무너진 곳이 없지 않습니다.
                     <br>마룻대와 들보는 기울고　‖　벽은 무너지고 기와는 깨졌습니다.
                     <br>부서져 옆에서 부는 바람과 위에서 내리는 비를 가리지 못하고,　‖　갈라져 한여름 더위와 한겨울 혹한을 피하기 어렵습니다.
                     <br>한 이랑(畒)의 담 두른 집에도 선비가 가난 속에서 편안한 낙은 있겠으나,　‖　천 칸 넓은 집으로 가난한 선비를 크게 덮어 주고 싶은 생각은 더욱 간절합니다.
@@ -988,7 +1006,9 @@
                   <p>엎드려 바라옵건대 상량 이후에
                     <br>집안이 화평하고　‖　경사와 복이 불어 이르소서.
                     <br>곡식이 붉게 썩도록 쌓이고 흰 재물을 봉해 두어, 묵고 묵은 재물이 공후에 견줄 부를 이루고,　‖　자줏빛·푸른 인끈을 두르는 벼슬의 영화가 끊임없이 이어져 자손이 길함을 만나게 하소서.
-                    <br>흠향하소서.</p>
+                    <br>흠향하소서.</p>
+                  </div>
+                  <button type="button" class="source-fold-btn" data-fold="kr">이어서 펼치기 ▾</button>
             </div>
             <div class="source-hj" id="source-hj-6" style="display:none;">
                   <p>維歲次庚辰二月己亥朔十四日壬子申時家主幼學金鐸永敢昭告于成造上樑之神</p>
@@ -1002,8 +1022,9 @@
                     <br>矧余維辰之年　‖　建此居甲之第
                     <br>嘉木立猗竹露園　‖　奇石顯甘泉幽地
                     <br>凹複焉軒廡之不待餙而自美　‖　異狀者造物之必有由而所設
-                    <br>勤塗茨之業否承後胤之永基　‖　佇嗣葺之功庶幾斯室之不朽
-                    <br>逮茲數百年之允遠　‖　不無一二間之圮頹
+                    <br>勤塗茨之業否承後胤之永基　‖　佇嗣葺之功庶幾斯室之不朽</p>
+                  <div class="source-fold" data-fold-body="hj" style="display:none;">
+                  <p>逮茲數百年之允遠　‖　不無一二間之圮頹
                     <br>棟傾樑　‖　壁破瓦
                     <br>摧不敝旁凬而上雨　‖　裂難避盛暑與祈寒
                     <br>一畒環宮縱有儒者安貧之樂　‖　千間廣厦益切寒士大庇之思
@@ -1027,7 +1048,9 @@
                   <p>伏願上樑之後
                     <br>室家和平　‖　慶福滋至
                     <br>腐紅而封素陳陳之財埒富於公侯　‖　拖紫而紆青綿綿之榮逢吉於子孫
-                    <br>尙饗</p>
+                    <br>尙饗</p>
+                  </div>
+                  <button type="button" class="source-fold-btn" data-fold="hj">이어서 펼치기 ▾</button>
             </div>
           </div>
         </div>
@@ -1425,6 +1448,18 @@
         tb.textContent = showHj ? '국역 보기' : '원문 보기';
       });
     });
+
+    // 상량문 본문 접기/펼치기 (국역·원문 공통)
+    (function () {
+      const btns = document.querySelectorAll('.source-fold-btn');
+      const bodies = document.querySelectorAll('[data-fold-body]');
+      let open = false;
+      btns.forEach(btn => btn.addEventListener('click', () => {
+        open = !open;
+        bodies.forEach(b => { b.style.display = open ? '' : 'none'; });
+        btns.forEach(x => { x.textContent = open ? '접기 ▴' : '이어서 펼치기 ▾'; });
+      }));
+    })();
 
     // 라이트박스 (줌 + 패닝 + 휠 확대축소)
     const overlay = document.getElementById('lightbox');
