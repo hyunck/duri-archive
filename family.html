@@ -8,11 +8,11 @@
   <link rel="icon" type="image/png" sizes="512x512" href="images/favicon/512.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>두리종중 가계도</title>
-  <meta name="description" content="경주김씨 상촌공파 두리종중 가계도 — 입향조 김영환(金榮煥)부터 14세에 이르는 후손과 배우자, 묘소 정보를 계보도로 확인할 수 있습니다.">
+  <meta name="description" content="경주김씨 상촌공파 두리종중 가계도 — 입향조 김여경(金如瓊)부터 14세에 이르는 후손과 배우자, 묘소 정보를 계보도로 확인할 수 있습니다.">
   <link rel="canonical" href="https://두리종중.com/family.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="두리종중 가계도">
-  <meta property="og:description" content="경주김씨 상촌공파 두리종중 가계도 — 입향조 김영환(金榮煥)부터 14세에 이르는 후손과 배우자, 묘소 정보를 계보도로 확인할 수 있습니다.">
+  <meta property="og:description" content="경주김씨 상촌공파 두리종중 가계도 — 입향조 김여경(金如瓊)부터 14세에 이르는 후손과 배우자, 묘소 정보를 계보도로 확인할 수 있습니다.">
   <meta property="og:url" content="https://두리종중.com/family.html">
   <meta property="og:image" content="https://두리종중.com/images/banner/banner.jpg">
   <meta property="og:locale" content="ko_KR">
@@ -2141,6 +2141,7 @@ function renderTree() {
       const gi  = GEN_INFO[node.gen] || { label: node.gen + '세' };
       const lbl = document.createElement('div');
       lbl.className = 'gen-label-abs';
+      lbl.dataset.gen = String(node.gen);
       lbl.style.cssText = `left:0; top:${ty + 16}px; width:${PAD_L - 4}px;`;
       lbl.innerHTML = (gi.pre ? `<span class="gen-sub">${gi.pre}</span>` : '') +
                       `<span class="gen-num">${gi.label}</span>` +
@@ -3644,6 +3645,20 @@ function initAncestors() {
   [{ gen:'-10', top: CTOP_10 + 16 }, { gen:'-9', top: CTOP_9 + 16 }, { gen:'-8', top: CTOP_8 + 16 }, { gen:'-7', top: CTOP_7 + 16 }, { gen:'-6', top: CTOP_6 + 16 }, { gen:'-5', top: CTOP_5 + 16 }, { gen:'-4', top: CTOP_4 + 16 }, { gen:'-3', top: CTOP_3 + 16 }, { gen:'-2', top: CTOP_2 + 16 }, { gen:'-1', top: CTOP_1 + 16 }, { gen:0, top: CTOP_0 + 16 }, { gen:'g1', top: CTOP_GEN1 + 16 }, { gen:'g2', top: CTOP_GEN2 + 16 }, { gen:'g3', top: CTOP_GEN3 + 16 }, { gen:'g4', top: CTOP_GEN4 + 16 }, { gen:'g5', top: CTOP_GEN5 + 16 }, { gen:'g6', top: CTOP_GEN6 + 16 }, { gen:'g7', top: CTOP_GEN7 + 16 }].forEach(function(info) {
     var gi = GEN_INFO[info.gen];
     if (!gi) return;
+    // gen 0: 본 가계도에 같은 라벨이 이미 있으므로 중복해서 그리지 않는다
+    if (info.gen === 0 && outer.querySelector('.gen-label-abs[data-gen="0"]')) return;
+    // g1~g7: 같은 세대의 본 가계도 라벨과 겹치므로 따로 그리지 않고, 윗대를 펼쳤을 때 본 라벨에 태사공파 세수를 덧붙인다
+    if (typeof info.gen === 'string' && /^g\d+$/.test(info.gen)) {
+      var mainLbl = outer.querySelector('.gen-label-abs[data-gen="' + info.gen.slice(1) + '"]');
+      if (mainLbl) {
+        var anc = document.createElement('span');
+        anc.className = 'gen-anc';
+        anc.style.cssText = 'display:none; flex-direction:column; align-items:flex-end;';
+        anc.innerHTML = '<span class="gen-sub">' + gi.pre + '</span><span class="gen-num">' + gi.label + '</span>';
+        mainLbl.appendChild(anc);
+      }
+      return;
+    }
     var lbl = document.createElement('div');
     lbl.className = 'gen-label-abs';
     lbl.style.cssText = 'left:0; top:' + info.top + 'px; width:' + (PAD_L - 4) + 'px;';
@@ -3750,6 +3765,7 @@ function initAncestors() {
     });
     mainWrap.style.top     = (open ? CTOP_0 - PAD_T : TOP_RESERVE) + 'px';
     outer.style.height     = (TREE_H + (open ? CTOP_0 - PAD_T : TOP_RESERVE)) + 'px';
+    document.querySelectorAll('.gen-anc').forEach(function(el) { el.style.display = open ? 'flex' : 'none'; });
     btn.textContent        = open ? '−' : '+';
     btn.title              = open ? '윗대 계보 접기' : '윗대 계보 펼치기';
     applyZoom(_zoom);
