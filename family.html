@@ -295,6 +295,18 @@
     .pg-self-td { text-align: center; background: rgba(168,124,36,0.07); }
     .pg-self-td .pg-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: unset; }
     .pg-self-td .pg-cell-name { font-size: 14px; }
+
+    /* 글꼴에 없는 한자: 두 글자를 좁혀 한 글자 칸에 합쳐 보이기 */
+    .hj-combo { display: inline-block; position: relative; width: 1em; height: 1em; line-height: 1; vertical-align: -0.12em; letter-spacing: 0; }
+    .hj-combo > span { position: absolute; top: 0; left: 0; line-height: 1; transform-origin: left top; }
+    .hj-combo > span:first-child { transform: scaleX(0.42); }
+    .hj-combo > span:last-child { left: 0.36em; transform: scaleX(0.66); }
+    /* 왼쪽 글자가 넓은 조합 (赤+又) */
+    .hj-combo.wide-left > span:first-child { transform: scaleX(0.6); }
+    .hj-combo.wide-left > span:last-child { left: 0.54em; transform: scaleX(0.48); }
+    /* 氵 조합: 淇의 물 수 변만 잘라 사용 (파보 페이지와 같은 방식) */
+    .hj-combo.water > span:first-child { transform: none; width: 0.245em; height: 1em; overflow: hidden; white-space: nowrap; }
+    .hj-combo.water > span:last-child { left: auto; right: 0; transform: scaleX(0.8); transform-origin: right top; }
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8SZ52M48J"></script>
@@ -589,6 +601,9 @@
       <li>김상하 金商河 (1808년 ~ 1891년) 관련 인명: 밀양 孫氏</li>
       <li>김상인 金商仁 (1796년 ~ 1870년) 자 인서(仁瑞) 관련 인명: 김해 金氏, 연일 鄭氏</li>
       <li>김상종 金商宗 (1811년 ~ ?) 자 인화(仁華) 관련 인명: 강릉 金氏</li>
+      <li>김상순 金商淳 관련 인명: 전주 李氏</li>
+      <li>김의제 金義濟 자 윤경(允敬) 관련 인명: 파평 尹氏</li>
+      <li>김동화 金東化 자 봉선(鳳先) 관련 인명: 남양 洪氏</li>
       <li>김기제 金基濟 (1828년 ~ 1895년) 자 기선(基善)</li>
       <li>김동고 金東古 (1857년 ~ ?) 자 군팔(君八)</li>
       <li>김백렬 金百烈 (1878년 ~ ?)</li>
@@ -616,7 +631,14 @@
       <li>김수호 金秀鎬 (1940년 ~ ?)</li>
       <li>김택섭 金澤燮</li>
       <li>김택빈 金澤賓</li>
-      <li>김성렬 金聖烈 (1893년 ~ ?) 자 성여(聖如)</li>
+      <li>김성열 金聖烈 (1893년 ~ ?) 자 성여(聖如) 관련 인명: 평산 申氏, 영환(永煥)</li>
+      <li>김규혁 金圭爀 (1915년 ~ ?) 관련 인명: 밀양 朴氏, 중O(重O)</li>
+      <li>김규선 金圭⿰火旋 (1922년 ~ ?) 관련 인명: 경주 李氏, 병주(兵周)</li>
+      <li>딸 관련 인명: 함철환, 咸哲煥, 강릉 함씨</li>
+      <li>김완호 金完鎬 (1947년 ~ ?)</li>
+      <li>김두호 金斗鎬 (1950년 ~ ?)</li>
+      <li>김종호 金宗鎬 (1950년 ~ ?)</li>
+      <li>김남호 金男鎬 (1955년 ~ ?)</li>
       <li>김동근 金東根 (1873년 ~ 1950년) 자 경오(敬五) 관련 인명: 영월 嚴氏, 주국(柱國)</li>
       <li>김동설 金東卨 (1876년 ~ ?) 자 현오(玄五) 관련 인명: 강릉 咸氏, 병익(炳翊) 이명: 김동억 金東檍</li>
       <li>김명렬 金明烈 (1900년 ~ ?)</li>
@@ -759,16 +781,32 @@
       <li>딸 관련 인명: 함병삼, 咸炳三, 강릉 함씨</li>
       <li>딸 관련 인명: 윤경중, 尹敬重, 파평 윤씨</li>
       <li>딸 관련 인명: 미혼</li>
-      <li>김헌제 金憲濟 (1846년 ~ ?) 자 윤선(允善)</li>
-      <li>김동석 金東錫 (1878년 ~ ?) 자 군서(君瑞)</li>
-      <li>김동달 金東鐽 (1881년 ~ ?)</li>
-      <li>김만제 金萬濟 (1862년 ~ ?) 자 윤서(允瑞)</li>
-      <li>김동구 金東龜 (1889년 ~ ?)</li>
-      <li>김동룡 金東龍 (1897년 ~ ?)</li>
-      <li>김범제 金範濟 (1865년 ~ ?)</li>
-      <li>김동흥 金東興 (1889년 ~ ?)</li>
-      <li>김동진 金東震 (1893년 ~ ?)</li>
-      <li>김동한 金東漢 (1899년 ~ ?)</li>
+      <li>김헌제 金憲濟 (1846년 ~ 1912년) 자 윤선(允善) 관련 인명: 해주 吳氏</li>
+      <li>김동석 金東錫 (1878년 ~ ?) 자 군서(君瑞) 관련 인명: 밀양 朴氏</li>
+      <li>김동달 金東鐽 (1881년 ~ 1954년) 관련 인명: 남양 洪氏</li>
+      <li>김동일 金東一 자 군일(君一) 관련 인명: 울진 張氏</li>
+      <li>김응렬 金應烈 (1905년 ~ 1944년) 관련 인명: 홍주 龍氏</li>
+      <li>김규연 金圭然 (1938년 ~ ?)</li>
+      <li>김승렬 金承烈 (1912년 ~ 1937년?) 관련 인명: 간성 池氏</li>
+      <li>김규철 金圭轍 (1943년 ~ ?)</li>
+      <li>김상렬 金相烈 (1934년 ~ ?)</li>
+      <li>김훈제 金薰濟 (1862년 ~ ?) 자 윤서(允瑞) 관련 인명: 김해 金氏 이명: 김만제 金萬濟</li>
+      <li>김동구 金東龜 (1889년 ~ ?) 자 봉구(鳳九) 관련 인명: 강릉 金氏</li>
+      <li>김희열 金熙烈 자 희순(熙淳) 관련 인명: 전주 李氏</li>
+      <li>김익렬 金翼烈 자 응순(應淳) 관련 인명: OO 卓氏</li>
+      <li>김동룡 金東龍 (1897년 ~ ?) 자 봉삼(鳳三) 관련 인명: 경주 李氏</li>
+      <li>김병렬 金丙烈</li>
+      <li>김범제 金範濟 (1865년 ~ 1954년) 자 윤심(允心) 관련 인명: 봉화 鄭氏</li>
+      <li>김동흥 金東興 (1889년 ~ ?) 자 원일(元日) 관련 인명: 강릉 金氏, 전주 李氏</li>
+      <li>김홍렬 金鴻烈 (1934년 ~ ?) 관련 인명: 평창 李氏</li>
+      <li>김규섭 金圭燮 (1957년 ~ ?)</li>
+      <li>김동진 金東震 (1893년 ~ ?) 자 원영(元永) 관련 인명: 제주 高氏</li>
+      <li>김성열 金成烈 (1919년 ~ ?) 관련 인명: 김해 金氏</li>
+      <li>김덕열 金德烈 (1934년 ~ ?)</li>
+      <li>김규남 金圭南 (1936년 ~ ?)</li>
+      <li>김동한 金東漢 (1899년 ~ ?) 자 봉학(鳳鶴) 관련 인명: 정선 全氏, 강릉 金氏, 밀양 孫氏</li>
+      <li>김의열 金毅烈 (1932년 ~ ?)</li>
+      <li>김남렬 金南烈</li>
       <li>김규일 金圭一 (1901년 ~ ?) 관련 인명: 영해 李氏, 태기(台基) 이명: 김규황 金圭璜</li>
       <li>김규석 金圭錫 (1893년 ~ ?) 관련 인명: 파평 尹氏, 명칠(明七)</li>
       <li>김규대 金圭大 (1916년 ~ ?) 택호: 남녘댁 관련 인명: 밀양 朴氏, 양병(陽炳)</li>
@@ -1128,7 +1166,7 @@ const NODES = {
   p491: { kr:'김자수', hj:'金自粹', gen:-10, ancestorOnly:true, ja:'순중(純仲)', ho:'상촌(桑村)', showHoOnCard:true, highlightBorder:true, aliases:[{ kr:'김자수', hj:'金子粹', src:'초휘' }], dates:'1351년 ~ 1413년', post:'고려 판전교시사 · 형조판서<br>조선 판강릉대도호부사', spouse:[{ hj:'안동 權氏', rank:'정부인', father:'수(隨)', fatherPost:'고려 낭장(郞將)' }] },
   p476: { kr:'김근', hj:'金根', gen:-9, ancestorOnly:true, ja:'이본(而本)', ho:'추은(秋隱)', dates:'1374년 ~ 1425년', post:'봉렬대부 평양소윤 贈 병조판서<br>아들 영유(永濡)로 인한 퇴은(退恩)으로 병조판서(兵曹判書)를 증직받았다.', postCard:'봉렬대부 평양소윤<br>贈 병조판서', myo:'상촌공조(桑村公兆) 서남삼백보쯤(西南三百步許) 유좌(酉坐)<br>표음기(表陰記)가 있다(有).', spouse:[{ hj:'밀양 朴氏', rank:'贈 정부인', father:'천귀(天貴)', fatherPost:'검교한성부윤', grandfather:'시용(時庸)', grandfatherPost:'직강(直講) 贈 대제학 문간공(文簡公)', greatGrandfather:'순중(純仲)', greatGrandfatherPost:'판종부시사', matGrandfather:'옥천 陸氏 육신우(陸臣祐)', matGrandfatherPost:'중정대부 전객령' }, { hj:'우봉 李氏', order:'계배', rank:'贈 정부인', dates:'1387년 ~ 1448년', father:'순(淳)', fatherPost:'병조참판', grandfather:'방년(芳年)', grandfatherPost:'밀직부사', greatGrandfather:'교(喬)', greatGrandfatherPost:'예의판서', matGrandfather:'홍사범(洪師範)', matGrandfatherPost:'지밀직사사 남양군(南陽君) 충민공(忠愍公)' }] },
   p492: { kr:'딸', gen:-9, ancestorOnly:true, gender:'f', sonInLaw:{ kr:'권후', hj:'權厚', post:'중랑장(中郞將)', father:'인(靷)', fatherPost:'예조판서', note:'子 현감 贈 이조참판 권계경(權啓經), 중랑장 권자경(權子經)<br>女 이조판서 문정공(文靖公) 김효정(金孝貞), 수의부위(修義副尉) 남의량(南義良), 감무(監務) 권상의(權尙宜)' } },
-  p477: { kr:'김영년', hj:'金永年', gen:-8, ancestorOnly:true, ja:'형부(衡夫)', ho:'퇴헌(退軒)', dates:'1410년 ~ ?', post:'강릉판관', spouse:[{ hj:'해풍 金氏', dates:'1401년 ~ ?', father:'재수(在壽)' }] },
+  p477: { kr:'김영년', hj:'金永<span class="hj-combo water" title="氵+年"><span>淇</span><span>年</span></span>', gen:-8, ancestorOnly:true, ja:'형부(衡夫)', ho:'퇴헌(退軒)', dates:'1410년 ~ ?', post:'강릉판관', spouse:[{ hj:'해풍 金氏', dates:'1401년 ~ ?', father:'재수(在壽)' }] },
   p481: { kr:'김강', hj:'金剛', gen:-7, ancestorOnly:true, ja:'필옥(必玉)', post:'부사직(副司直)', spouse:[{ hj:'합천 李氏', rank:'의인', father:'여길(汝吉)', fatherPost:'공의(恭議)' }] },
   p299: { kr:'김영원', hj:'金永源', gen:-8, ancestorOnly:true, ja:'선화(善華)', ho:'퇴와(退窩)', dates:'1415년 ~ 1447년', post:'감찰, 경상도사, 병조좌랑 등을 역임하여 무공랑(정6품 문산계) 수 호조좌랑에 이르렀으며, 손자 양필로 인한 추은(推恩)으로, 호조참의(정3품)를 증직받았다.<br>監察慶尙都事兵曹佐郞等職至務功郎守戶曹佐郞以孫良弼推恩 贈戶曹參議', postCard:'무공랑 守 호조좌랑<br>贈 호조참의', myo:'금천(衿川) 신림리(新林里) 오좌(午坐)<br>(묘 앞에) 상석(石床)과 석인(石人), 표석(表石)이 있다(有).', spouse:[{ hj:'삼척 金氏', rank:'贈 숙부인', dates:'1414년 ~ 1476년', father:'계(啓)', fatherPost:'제용판관(濟用判官)', grandfather:'충민(忠敏)', grandfatherPost:'한성부윤(漢城府尹)', greatGrandfather:'위(偉)', greatGrandfatherPost:'지양주사(知養州事)', matGrandfather:'능성 具氏 구성량(具成亮)', matGrandfatherPost:'판안동부사(判安東府事)' }] },
   p478: { kr:'김영전', hj:'金永湔', gen:-8, ancestorOnly:true, ho:'퇴암(退菴)', dates:'1416년 ~ 1487년', post:'사헌부 사승 통훈대부 行 영광군수', spouse:[{ hj:'함양 朴氏', rank:'숙부인', dates:'1412년 ~ 1474년', father:'하신(河信)', fatherPost:'소윤', matGrandfather:'음성 朴氏 박순(朴淳)', matGrandfatherPost:'정헌대부 판승추원사' }] },
@@ -1184,10 +1222,10 @@ const NODES = {
   p473: { kr:'딸', gen:4, gender:'f', name:'김씨', dates:'1773년 ~ ?', sonInLaw:{ kr:'장지용', hj:'張志用', dates:'1774년 ~ ?', note:'배우자의 아버지가 광흡(光潝), 조부가 자헌 준태(俊泰), 증조부가 동추(同樞) 여경(如瓊), 외조부가 제주 고씨, 고경희(髙慶禧)로 기재되어 있다.' }, clan:'울진 장씨' },
   p232: { kr:'김노홍', hj:'金魯弘', gen:4, dates:'1793년 ~ ?', aliases:[{kr:'김상홍',hj:'金尙弘'}], myo:'인구역(獜丘驛) 간촌(間村) 서쪽 기슭(西麓) 신좌(辛坐) <span style="font-size:12px;color:var(--text-muted)">(파보)</span><br>(묘 앞에) 상석(石床)이 있다(有).', spouse:[{ hj:'연일 鄭氏', dates:'1790년 ~ ?', father:'은상(殷尙)' }] },
   p233: { kr:'김중희', hj:'金重喜', gen:5, dates:'1812년 ~ 1868년', houseLabel:'복골댁', ja:'문숙(文叔)', myo:'후동(後洞) 서쪽 기슭(西麓) 묘좌(卯坐) <span style="font-size:12px;color:var(--text-muted)">(파보)</span><br>(묘 앞에) 상석(石床)이 있다(有).', spouse:[{ hj:'김해 金氏', dates:'1807년 ~ 1883년', father:'근득(根得)' }] },
-  p236: { kr:'김상혁', hj:'金商赫', gen:6, dates:'1845년 ~ ?', ja:'윤삼(允三)', aliases:[{kr:'김상적',hj:'金相赤+又',src:['강릉함씨족보']}], myo:'두리(斗里) 후룡(後龍) 손좌(巽坐)<br>(묘 앞에) 상석(石床)과 표석(表)이 있다(有). <span style="font-size:12px;color:var(--text-muted)">(세보)</span>', spouse:[{ hj:'영월 嚴氏', dates:'1843년 ~ ?', father:'황(潢)' }] },
+  p236: { kr:'김상혁', hj:'金商赫', gen:6, dates:'1845년 ~ ?', ja:'윤삼(允三)', aliases:[{kr:'김상적',hj:'金相<span class="hj-combo wide-left" title="赤+又"><span>赤</span><span>又</span></span>',src:['강릉함씨족보']}], myo:'두리(斗里) 후룡(後龍) 손좌(巽坐)<br>(묘 앞에) 상석(石床)과 표석(表)이 있다(有). <span style="font-size:12px;color:var(--text-muted)">(세보)</span>', spouse:[{ hj:'영월 嚴氏', dates:'1843년 ~ ?', father:'황(潢)' }] },
   p507: { kr:'딸', gen:7, gender:'f', name:'김씨', sonInLaw:{ kr:'장언상', hj:'張彦祥', father:'현탁(鉉卓)' }, clan:'인동 장씨' },
   p547: { kr:'딸', gen:7, gender:'f', name:'김씨', sonInLaw:{ kr:'윤상한', hj:'尹相漢' }, clan:'파평 尹氏' },
-  p506: { kr:'딸', gen:7, gender:'f', name:'김씨', dates:'1868년 ~ 1942년', sonInLaw:{ kr:'함병상', hj:'咸炳相', post:'참봉', dates:'1874년 ~ 1948년', father:'원영(元榮)', note:'배우자의 아버지가 상적(相赤+又), 조부가 중희(重喜), 증조부가 노홍(魯弘), 외조부가 영월 신씨 신황(申潢)으로 기재되어 있다.' }, clan:'강릉 함씨' },
+  p506: { kr:'딸', gen:7, gender:'f', name:'김씨', dates:'1868년 ~ 1942년', sonInLaw:{ kr:'함병상', hj:'咸炳相', post:'참봉', dates:'1874년 ~ 1948년', father:'원영(元榮)', note:'배우자의 아버지가 상적(相<span class="hj-combo wide-left" title="赤+又"><span>赤</span><span>又</span></span>), 조부가 중희(重喜), 증조부가 노홍(魯弘), 외조부가 영월 신씨 신황(申潢)으로 기재되어 있다.' }, clan:'강릉 함씨' },
   p236g: { kr:'김상혁', hj:'金商赫', gen:6, ghost:true },  // 김석희(p234) 장남, 김중희(p233)에게 출계
   p237: { kr:'김성제', hj:'金聖濟', gen:7, dates:'1871년 ~ 1927년', ja:'청일(淸一)<br><span style="font-size:12px;color:var(--text-muted)">初字 가민(可民)</span>', ho:'오헌(汚軒)', myo:'철원읍(鐵原邑) 사요리(四要里) 공동묘지(共同墓地) 건좌(乾坐) <span style="font-size:12px;color:var(--text-muted)">(세보)</span>', spouse:[{ hj:'경주 李氏', dates:'1864년 ~ ?', father:'돈영(敦榮) · 감역(監役)' }], note:'학문과 의술에 뛰어나 당시 명사들이 많이 따랐으며, 또한 산수를 즐겨 시문집이 있다.<br>學文 及 醫術 高明 當時 名士 多從之 又好 山水之樂 有 詩文集焉' },
   p238: { kr:'김동식', hj:'金東軾', gen:8, dates:'1892년 ~ ?', ja:'내첨(乃瞻)', ho:'운초(雲樵)', spouse:[{ hj:'강릉 咸氏', dates:'1886년 ~ 1939년', father:'우영(雨榮)' }] },
@@ -1309,6 +1347,9 @@ const NODES = {
   p65: { kr:'김상하', hj:'金商河', gen:6, dates:'1808년 ~ 1891년', ja:'보겸(甫謙)', jaSrc:'세보', myo:'창리(昌里) 성황동(城隍洞) 계좌(癸坐) <span style="font-size:12px;color:var(--text-muted)">(세보)</span>', spouse:[{ hj:'밀양 孫氏', dates:'1818년 ~ 1890년' }] },
   p66: { kr:'김상인', hj:'金商仁', gen:6, dates:'1796년 ~ 1870년', ja:'인서(仁瑞)', jaSrc:'파보', myo:'양양(襄陽) 손양면(巽陽面) 다수포(多水浦) 좌(坐) <span style="font-size:12px;color:var(--text-muted)">(세보)</span>', spouse:[{ hj:'김해 金氏' }, { hj:'연일 鄭氏', order:'계배' }] },
   p67: { kr:'김상종', hj:'金商宗', gen:6, dates:'1811년 ~ ?', ja:'인화(仁華)', jaSrc:'파보', myo:'양양(襄陽) 손양면(巽陽面) 수통골(水筒洞) 좌(坐) <span style="font-size:12px;color:var(--text-muted)">(세보)</span>', spouse:[{ hj:'강릉 金氏', dates:'1811년 ~ ?' }] },
+  p677: { kr:'김상순', hj:'金商淳', gen:6, myo:'양양(襄陽) 손양면(巽陽面) 상왕도리(上旺道里) 수통곡(水筒谷) 좌(坐)', spouse:[{ hj:'전주 李氏' }] },
+  p678: { kr:'김의제', hj:'金義濟', gen:7, ja:'윤경(允敬)', spouse:[{ hj:'파평 尹氏' }] },
+  p679: { kr:'김동화', hj:'金東化', gen:8, ja:'봉선(鳳先)', spouse:[{ hj:'남양 洪氏' }] },
   p115: { kr:'김기제', hj:'金基濟', gen:7, dates:'1828년 ~ 1895년', ja:'기선(基善)', jaSrc:'파보', myo:'간성(杆城) 토성면(土城面) 미상(未詳) <span style="font-size:12px;color:var(--text-muted)">(세보)</span>', spouse:[{ hj:'남원 梁氏', dates:'1828년 ~ 1895년' }] },
   p116: { kr:'김동고', hj:'金東古', gen:8, dates:'1857년 ~ ?', ja:'군팔(君八)', jaSrc:'파보', spouse:[{ hj:'OO 謝氏', dates:'1861년 ~ ?' }] },
   p117: { kr:'김백렬', hj:'金百烈', gen:9, dates:'1878년 ~ 1939년', myo:'양양(襄陽) 손양면(巽陽面) 밀양리(密陽里) 평장곡(平章谷) 좌(坐) <span style="font-size:12px;color:var(--text-muted)">(세보)</span>', spouse:[{ hj:'문화 柳氏', dates:'1893년 ~ ?' }] },
@@ -1337,8 +1378,15 @@ const NODES = {
   p252: { kr:'김수호', hj:'金秀鎬', gen:11, dates:'1940년 ~ ?' },
   p253: { kr:'김택섭', hj:'金澤燮', gen:12 },
   p254: { kr:'김택빈', hj:'金澤賓', gen:12 },
-  p109: { kr:'김성렬', hj:'金聖烈', gen:9, dates:'1893년 ~ ?', ja:'성여(聖如)', jaSrc:'파보' },
-  p109g: { kr:'김성렬', hj:'金聖烈', gen:9, ghost:true },
+  p109: { kr:'김성열', hj:'金聖烈', gen:9, dates:'1893년 ~ ?', ja:'성여(聖如)', jaSrc:'파보', spouse:[{ hj:'평산 申氏', dates:'1891년 ~ 1946년', father:'영환(永煥)' }] },
+  p109g: { kr:'김성열', hj:'金聖烈', gen:9, ghost:true },
+  p680: { kr:'김규혁', hj:'金圭爀', gen:10, dates:'1915년 ~ ?', spouse:[{ hj:'밀양 朴氏', dates:'1921년 ~ ?', father:'중O(重O)' }] },
+  p681: { kr:'김규선', hj:'金圭<span class="hj-combo" title="火+旋"><span>火</span><span>旋</span></span>', gen:10, dates:'1922년 ~ ?', spouse:[{ hj:'경주 李氏', dates:'1928년 ~ ?', father:'병주(兵周)' }] },
+  p682: { kr:'딸', gen:10, gender:'f', sonInLaw:{ kr:'함철환', hj:'咸哲煥' }, clan:'강릉 함씨' },
+  p683: { kr:'김완호', hj:'金完鎬', gen:11, dates:'1947년 ~ ?' },
+  p684: { kr:'김두호', hj:'金斗鎬', gen:11, dates:'1950년 ~ ?' },
+  p685: { kr:'김종호', hj:'金宗鎬', gen:11, dates:'1950년 ~ ?' },
+  p686: { kr:'김남호', hj:'金男鎬', gen:11, dates:'1955년 ~ ?' },
   p111: { kr:'김동근', hj:'金東根', gen:8, dates:'1873년 ~ 1950년', ja:'경오(敬五)', jaSrc:'파보', spouse:[{ hj:'영월 嚴氏', dates:'1870년 ~ 1915년', father:'주국(柱國)' }] },
   p112: { kr:'김동억', hj:'金東億', gen:8, dates:'1876년 ~ 1925년', ja:'현오(玄五)', jaSrc:'파보', aliases:[{kr:'김동설',hj:'金東卨',src:'파보'}], myo:'인구리(仁邱里) 절암등(節岩嶝) 자좌(子坐) <span style="font-size:12px;color:var(--text-muted)">(세보)</span><br>(묘 앞에) 상석(石床)과 표석(表石)이 있다(有).', houseLabel:'신리댁', spouse:[{ hj:'강릉 咸氏', dates:'1877년 ~ 1918년', father:'병익(炳翊)' }] },
   p113: { kr:'김명렬', hj:'金明烈', gen:9, dates:'1900년 ~ ?', myo:'두리(斗里) 소태비(小台扉) 자좌(子坐) <span style="font-size:12px;color:var(--text-muted)">(세보)</span>' },
@@ -1499,16 +1547,33 @@ const NODES = {
   p160: { kr:'딸', gen:8, gender:'f', sonInLaw:{ kr:'함병삼', hj:'咸炳三' }, clan:'강릉 함씨' },
   p161: { kr:'딸', gen:8, gender:'f', sonInLaw:{ kr:'윤경중', hj:'尹敬重' }, clan:'파평 윤씨' },
   p162: { kr:'딸', gen:8, gender:'f', clan:'미혼' },
-  p163: { kr:'김헌제', hj:'金憲濟', gen:7, dates:'1846년 ~ 1912년', ja:'윤선(允善)', jaSrc:'파보' },
-  p164: { kr:'김동석', hj:'金東錫', gen:8, dates:'1878년 ~ ?', ja:'군서(君瑞)', jaSrc:'파보' },
-  p165: { kr:'김동달', hj:'金東鐽', gen:8, dates:'1881년 ~ ?' },
-  p166: { kr:'김만제', hj:'金萬濟', gen:7, dates:'1862년 ~ ?', ja:'윤서(允瑞)', jaSrc:'파보' },
-  p167: { kr:'김동구', hj:'金東龜', gen:8, dates:'1889년 ~ ?' },
-  p168: { kr:'김동룡', hj:'金東龍', gen:8, dates:'1897년 ~ ?' },
-  p169: { kr:'김범제', hj:'金範濟', gen:7, dates:'1865년 ~ ?' },
-  p170: { kr:'김동흥', hj:'金東興', gen:8, dates:'1889년 ~ ?' },
-  p171: { kr:'김동진', hj:'金東震', gen:8, dates:'1893년 ~ ?' },
-  p172: { kr:'김동한', hj:'金東漢', gen:8, dates:'1899년 ~ ?' },
+  p163: { kr:'김헌제', hj:'金憲濟', gen:7, dates:'1846년 ~ 1912년', ja:'윤선(允善)', jaSrc:'파보', spouse:[{ hj:'해주 吳氏', dates:'1848년 ~ 1914년' }] },
+  p164: { kr:'김동석', hj:'金東錫', gen:8, dates:'1878년 ~ ?', ja:'군서(君瑞)', jaSrc:'파보', spouse:[{ hj:'밀양 朴氏', dates:'1875년 ~ 1936년' }] },
+  p165: { kr:'김동달', hj:'金東鐽', gen:8, dates:'1881년 ~ 1954년', spouse:[{ hj:'남양 洪氏', dates:'1882년 ~ ?' }] },
+  p661: { kr:'김동일', hj:'金東一', gen:8, ja:'군일(君一)', spouse:[{ hj:'울진 張氏' }] },
+  p662: { kr:'김응렬', hj:'金應烈', gen:9, dates:'1905년 ~ 1944년', spouse:[{ hj:'홍주 龍氏', dates:'1911년 ~ ?' }] },
+  p662g: { kr:'김응렬', hj:'金應烈', gen:9, ghost:true },  // 김동달 장남, 김동석(p164) 양자 출계
+  p663: { kr:'김규연', hj:'金圭然', gen:10, dates:'1938년 ~ ?' },
+  p664: { kr:'김승렬', hj:'金承烈', gen:9, dates:'1912년 ~ 1937년?', spouse:[{ hj:'간성 池氏', dates:'1915년 ~ ?' }] },
+  p665: { kr:'김규철', hj:'金圭轍', gen:10, dates:'1943년 ~ ?' },
+  p666: { kr:'김상렬', hj:'金相烈', gen:9, dates:'1934년 ~ ?' },
+  p166: { kr:'김훈제', hj:'金薰濟', gen:7, hwiSrc:['세보'], aliases:[{kr:'김만제', hj:'金萬濟', src:'파보'}], dates:'1862년 ~ ?', ja:'윤서(允瑞)', jaSrc:'파보', spouse:[{ hj:'김해 金氏', dates:'1862년 ~ ?' }] },
+  p167: { kr:'김동구', hj:'金東龜', gen:8, dates:'1889년 ~ ?', ja:'봉구(鳳九)', spouse:[{ hj:'강릉 金氏' }] },
+  p667: { kr:'김희열', hj:'金熙烈', gen:9, ja:'희순(熙淳)', spouse:[{ hj:'전주 李氏' }] },
+  p668: { kr:'김익렬', hj:'金翼烈', gen:9, ja:'응순(應淳)', spouse:[{ hj:'OO 卓氏' }] },
+  p168: { kr:'김동룡', hj:'金東龍', gen:8, dates:'1897년 ~ ?', ja:'봉삼(鳳三)', spouse:[{ hj:'경주 李氏' }] },
+  p669: { kr:'김병렬', hj:'金丙烈', gen:9 },
+  p169: { kr:'김범제', hj:'金範濟', gen:7, dates:'1865년 ~ 1954년', ja:'윤심(允心)', spouse:[{ hj:'봉화 鄭氏', dates:'1865년 ~ 1942년' }] },
+  p170: { kr:'김동흥', hj:'金東興', gen:8, dates:'1889년 ~ ?', ja:'원일(元日)', spouse:[{ hj:'강릉 金氏' }, { hj:'전주 李氏', order:'계배', dates:'1906년 ~ ?' }] },
+  p670: { kr:'김홍렬', hj:'金鴻烈', gen:9, dates:'1934년 ~ ?', spouse:[{ hj:'평창 李氏', dates:'1934년 ~ ?' }] },
+  p671: { kr:'김규섭', hj:'金圭燮', gen:10, dates:'1957년 ~ ?' },
+  p171: { kr:'김동진', hj:'金東震', gen:8, dates:'1893년 ~ ?', ja:'원영(元永)', spouse:[{ hj:'제주 高氏', dates:'1897년 ~ ?' }] },
+  p672: { kr:'김성열', hj:'金成烈', gen:9, dates:'1919년 ~ ?', spouse:[{ hj:'김해 金氏', dates:'1917년 ~ ?' }] },
+  p673: { kr:'김덕열', hj:'金德烈', gen:9, dates:'1934년 ~ ?' },
+  p674: { kr:'김규남', hj:'金圭南', gen:10, dates:'1936년 ~ ?' },
+  p172: { kr:'김동한', hj:'金東漢', gen:8, dates:'1899년 ~ ?', ja:'봉학(鳳鶴)', spouse:[{ hj:'정선 全氏', dates:'1905년 ~ ?' }, { hj:'강릉 金氏', order:'계배', dates:'1912년 ~ ?' }, { hj:'밀양 孫氏', order:'계배', dates:'1937년 ~ ?' }] },
+  p675: { kr:'김의열', hj:'金毅烈', gen:9, dates:'1932년 ~ ?' },
+  p676: { kr:'김남렬', hj:'金南烈', gen:9 },
   p101: { kr:'김규일', hj:'金圭一', gen:10, hwiSrc:['세보'], aliases:[{kr:'김규황', hj:'金圭璜', src:'파보'}], dates:'1901년 ~ ?', spouse:[{ hj:'영해 李氏', dates:'1917년 ~ ?', father:'태기(台基)' }] },
   p121: { kr:'김규석', hj:'金圭錫', gen:10, dates:'1893년 ~ ?', spouse:[{ hj:'파평 尹氏', dates:'1894년 ~ 1942년', father:'명칠(明七)' }] },
   p266: { kr:'김규대', hj:'金圭大', gen:10, dates:'1916년 ~ ?', spouse:[{ hj:'밀양 朴氏', dates:'1940년 ~ ?', father:'양병(陽炳)' }], houseLabel:'남녘댁' },
@@ -1745,12 +1810,26 @@ const CHILDREN = {
   p33: ['p43'],
   p42: ['p53','p54'],
   p53: ['p65'],
-  p54: ['p66','p67'],
+  p54: ['p66','p67','p677'],
+  p677: ['p678'],
+  p678: ['p679'],
   p66: ['p115','p114g'],
   p67: ['p163','p166','p169'],
   p169: ['p170','p171','p172'],
-  p163: ['p164','p165'],
+  p163: ['p164','p165','p661'],
+  p164: ['p662'],
+  p165: ['p662g','p664'],
+  p661: ['p666'],
+  p662: ['p663'],
+  p664: ['p665'],
   p166: ['p167','p168'],
+  p167: ['p667','p668'],
+  p168: ['p669'],
+  p170: ['p670'],
+  p670: ['p671'],
+  p171: ['p672','p673'],
+  p672: ['p674'],
+  p172: ['p675','p676'],
   p115: ['p116'],
   p116: ['p117','p118'],
   p65: ['p114'],
@@ -1811,6 +1890,9 @@ const CHILDREN = {
   p110: ['p434','p435'],
   p434: ['p436','p437'],
   p111: ['p109'],
+  p109: ['p680','p681','p682'],
+  p680: ['p683','p684'],
+  p681: ['p685','p686'],
   p51: ['p61','p62','p392','p63'],
   p392: ['p393'],
   p61: ['p71','p72','p73','p74'],
@@ -1883,6 +1965,7 @@ const CHILDREN = {
 
 // 빈칸(생물학적 위치) → 실제 위치 파란 화살표
 const ARROWS = {
+  p662g: 'p662',  // 출계 자리(김동달 장남) → 양자 실제 위치(김동석 아래)
   p656g: 'p656',  // 출계 자리(김동형 장남) → 양자 실제 위치(김동익 아래)
   p612g: 'p612',  // 출계 자리(김성열 차남) → 양자 실제 위치(김대열 아래)
   p82g: 'p82',  // 출계 자리(김의성 아래) → 양자 실제 위치(김지성 아래)
@@ -3157,6 +3240,7 @@ function drawTree() {
     if (pid === 'p341') return; // 양부→양자 파란색 별도 처리
     if (pid === 'p155') return; // 양부→양자 파란색 별도 처리
     if (pid === 'p652') return; // 양부→양자 파란색 별도 처리
+    if (pid === 'p164') return; // 양부→양자 파란색 별도 처리
     if (pid === 'p00') return; // 상촌공파 점선 별도 처리
     if (cids.length) goldMap[pid] = cids;
   });
@@ -3288,6 +3372,7 @@ function drawTree() {
   drawConnections(svg, oRect, { p341: ['p345'] }, '#5B8DB8', null);
   drawConnections(svg, oRect, { p155: ['p612'] }, '#5B8DB8', null);
   drawConnections(svg, oRect, { p652: ['p656'] }, '#5B8DB8', null);
+  drawConnections(svg, oRect, { p164: ['p662'] }, '#5B8DB8', null);
 
   // 파란 출계 화살표 (김동영2 → 김동영1)
   drawArrows(svg, oRect, ARROWS, '#5B8DB8');
